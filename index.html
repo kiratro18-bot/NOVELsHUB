@@ -114,20 +114,89 @@
         }
 
         /* Keep the existing accent selector functional while keeping every choice wintry. */
-        :root body.editorial[data-theme="blue"] { --rose: #79bde0; --accent-2: #4d8daa; --accent-rgb: 121, 189, 224; }
-        :root body.editorial[data-theme="red"] { --rose: #88b5c8; --accent-2: #4d8197; --accent-rgb: 136, 181, 200; }
-        :root body.editorial[data-theme="violet"] { --rose: #a3c6df; --accent-2: #6b91b0; --accent-rgb: 163, 198, 223; }
-        :root body.editorial[data-theme="gold"] { --rose: #91b6c7; --accent-2: #5e879b; --accent-rgb: 145, 182, 199; }
-        :root body.editorial[data-theme="teal"] { --rose: #72bdc8; --accent-2: #438b99; --accent-rgb: 114, 189, 200; }
-        :root body.editorial[data-theme="emerald"] { --rose: #79b7b9; --accent-2: #4a8589; --accent-rgb: 121, 183, 185; }
-        :root body.editorial[data-theme="cyan"] { --rose: #65baca; --accent-2: #438b9c; --accent-rgb: 101, 186, 202; }
-        :root body.editorial.light[data-theme="blue"] { --rose: #326f8a; --accent-2: #548fa9; --accent-rgb: 50, 111, 138; }
-        :root body.editorial.light[data-theme="red"] { --rose: #3e7187; --accent-2: #5b8da1; --accent-rgb: 62, 113, 135; }
-        :root body.editorial.light[data-theme="violet"] { --rose: #4e7394; --accent-2: #6a91b0; --accent-rgb: 78, 115, 148; }
-        :root body.editorial.light[data-theme="gold"] { --rose: #426f84; --accent-2: #628da2; --accent-rgb: 66, 111, 132; }
-        :root body.editorial.light[data-theme="teal"] { --rose: #28798a; --accent-2: #4d9aa9; --accent-rgb: 40, 121, 138; }
-        :root body.editorial.light[data-theme="emerald"] { --rose: #347985; --accent-2: #5a9ba3; --accent-rgb: 52, 121, 133; }
-        :root body.editorial.light[data-theme="cyan"] { --rose: #26768c; --accent-2: #5094a8; --accent-rgb: 38, 118, 140; }
+        :root body.editorial[data-theme="blue"] {
+            --rose: #79bde0;
+            --accent-2: #4d8daa;
+            --accent-rgb: 121, 189, 224;
+        }
+
+        :root body.editorial[data-theme="red"] {
+            --rose: #88b5c8;
+            --accent-2: #4d8197;
+            --accent-rgb: 136, 181, 200;
+        }
+
+        :root body.editorial[data-theme="violet"] {
+            --rose: #a3c6df;
+            --accent-2: #6b91b0;
+            --accent-rgb: 163, 198, 223;
+        }
+
+        :root body.editorial[data-theme="gold"] {
+            --rose: #91b6c7;
+            --accent-2: #5e879b;
+            --accent-rgb: 145, 182, 199;
+        }
+
+        :root body.editorial[data-theme="teal"] {
+            --rose: #72bdc8;
+            --accent-2: #438b99;
+            --accent-rgb: 114, 189, 200;
+        }
+
+        :root body.editorial[data-theme="emerald"] {
+            --rose: #79b7b9;
+            --accent-2: #4a8589;
+            --accent-rgb: 121, 183, 185;
+        }
+
+        :root body.editorial[data-theme="cyan"] {
+            --rose: #65baca;
+            --accent-2: #438b9c;
+            --accent-rgb: 101, 186, 202;
+        }
+
+        :root body.editorial.light[data-theme="blue"] {
+            --rose: #326f8a;
+            --accent-2: #548fa9;
+            --accent-rgb: 50, 111, 138;
+        }
+
+        :root body.editorial.light[data-theme="red"] {
+            --rose: #3e7187;
+            --accent-2: #5b8da1;
+            --accent-rgb: 62, 113, 135;
+        }
+
+        :root body.editorial.light[data-theme="violet"] {
+            --rose: #4e7394;
+            --accent-2: #6a91b0;
+            --accent-rgb: 78, 115, 148;
+        }
+
+        :root body.editorial.light[data-theme="gold"] {
+            --rose: #426f84;
+            --accent-2: #628da2;
+            --accent-rgb: 66, 111, 132;
+        }
+
+        :root body.editorial.light[data-theme="teal"] {
+            --rose: #28798a;
+            --accent-2: #4d9aa9;
+            --accent-rgb: 40, 121, 138;
+        }
+
+        :root body.editorial.light[data-theme="emerald"] {
+            --rose: #347985;
+            --accent-2: #5a9ba3;
+            --accent-rgb: 52, 121, 133;
+        }
+
+        :root body.editorial.light[data-theme="cyan"] {
+            --rose: #26768c;
+            --accent-2: #5094a8;
+            --accent-rgb: 38, 118, 140;
+        }
 
         /* Frost existing surfaces without changing their size, placement, or interaction. */
         :root body.editorial .glass,
@@ -182,7 +251,9 @@
             content: "❄";
         }
 
-        :root body.editorial.light .hero-feature::after { color: rgba(220, 241, 247, .7); }
+        :root body.editorial.light .hero-feature::after {
+            color: rgba(220, 241, 247, .7);
+        }
 
         :root body.editorial .hero-feature-bg::after {
             background: linear-gradient(180deg, rgba(10, 24, 36, .04), rgba(10, 24, 36, .36) 48%, rgba(10, 24, 36, .88));
@@ -199,7 +270,9 @@
             backdrop-filter: blur(16px);
         }
 
-        :root body.editorial.light .site-nav { background-color: rgba(241, 247, 250, .9); }
+        :root body.editorial.light .site-nav {
+            background-color: rgba(241, 247, 250, .9);
+        }
 
         :root body.editorial .novel-card,
         :root body.editorial .queue-card,
@@ -279,6 +352,7 @@
         :root body.editorial.light::after {
             color: rgba(77, 123, 145, .28);
         }
+
         :root.exclusive-scrollbar {
             --exclusive-scroll-track: #172936;
             --exclusive-scroll-thumb: #5e9cb5;
@@ -291,15 +365,24 @@
             --exclusive-scroll-thumb-hover: #245a70;
         }
 
-        @keyframes aka-winter-fall { to { transform: translateY(360px); } }
+        @keyframes aka-winter-fall {
+            to {
+                transform: translateY(360px);
+            }
+        }
 
         @media (prefers-reduced-motion: reduce) {
+
             :root body.editorial::before,
-            :root body.editorial::after { animation: none; }
+            :root body.editorial::after {
+                animation: none;
+            }
         }
 
         :root body.editorial.reduce-motion::before,
-        :root body.editorial.reduce-motion::after { animation: none; }
+        :root body.editorial.reduce-motion::after {
+            animation: none;
+        }
     </style>
 </head>
 
