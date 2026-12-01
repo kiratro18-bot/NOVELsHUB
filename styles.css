@@ -11497,6 +11497,131 @@ body.light .site-mode-switch {
     line-height: 1.55;
 }
 
+.announcement-game {
+    align-self: stretch;
+    min-width: 0;
+    padding: 18px;
+    border: 1px solid var(--panel-border);
+    border-radius: var(--r-lg);
+    background: var(--panel);
+    box-shadow: var(--shadow-glass);
+}
+
+.announcement-game-heading {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.announcement-game-heading .case-closed-mark {
+    flex: 0 0 auto;
+    color: var(--gold);
+}
+
+.announcement-game-heading h3 {
+    margin: 0;
+    color: var(--ink);
+    font: 600 18px/1.25 var(--font-display);
+}
+
+.announcement-game-heading p {
+    margin: 3px 0 0;
+    color: var(--muted);
+    font-size: 11px;
+    line-height: 1.5;
+}
+
+.announcement-game-prompt {
+    margin: 15px 0 12px;
+    padding: 12px;
+    border: 1px solid var(--panel-border);
+    border-radius: var(--r-sm);
+    background: var(--panel-2);
+}
+
+.announcement-prompt-words {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+    margin-top: 8px;
+}
+
+.announcement-prompt-word {
+    padding: 5px 9px;
+    border: 1px solid rgba(242, 189, 100, .35);
+    border-radius: var(--r-pill);
+    color: var(--gold);
+    font: 10px var(--font-mono);
+}
+
+.announcement-prompt-refresh {
+    margin-top: 9px;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: var(--muted);
+    font: 10px var(--font-mono);
+    cursor: pointer;
+}
+
+.announcement-prompt-refresh:hover {
+    color: var(--ink);
+}
+
+.announcement-story-label {
+    display: block;
+    margin-bottom: 6px;
+    color: var(--ink-soft);
+    font: 10px var(--font-mono);
+}
+
+.announcement-story-input {
+    display: block;
+    width: 100%;
+    min-height: 72px;
+    resize: vertical;
+    padding: 10px 11px;
+    border: 1px solid var(--panel-border-strong);
+    border-radius: var(--r-sm);
+    outline: none;
+    background: var(--panel-2);
+    color: var(--ink);
+    font: 13px/1.55 var(--font-body);
+}
+
+.announcement-story-input::placeholder {
+    color: var(--muted);
+    opacity: .8;
+}
+
+.announcement-story-input:focus {
+    border-color: var(--rose);
+    box-shadow: 0 0 0 3px rgba(var(--accent-rgb), .12);
+}
+
+.announcement-game-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+.announcement-game-footer p {
+    margin: 0;
+    color: var(--muted);
+    font: 10px/1.5 var(--font-mono);
+}
+
+.announcement-game-footer .case-closed-action {
+    flex: 0 0 auto;
+    padding: 8px 11px;
+}
+
+.announcement-game-footer .case-closed-action:disabled {
+    cursor: not-allowed;
+    opacity: .5;
+}
+
 @media (max-width: 1050px) {
     :root body #catalog .sidebar-stack .side-card:first-child {
         grid-template-columns: minmax(180px, .8fr) minmax(0, 1.2fr);

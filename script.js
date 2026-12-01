@@ -14,6 +14,9 @@
 function esc(s) { return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#x27;"); }
 function imgFail(el) { el.style.display = 'none'; }
 function sanitize(s) { return String(s).replace(/<[^>]*>/g, "").replace(/[\u0000-\u001F\u007F]/g, "").trim(); }
+function safeProfilePhoto(value) {
+    return typeof value === 'string' && value.length <= 100000 && /^data:image\/jpeg;base64,[A-Za-z0-9+/]+={0,2}$/.test(value) ? value : '';
+}
 var store = {
     get: function (k, fb) { try { var v = localStorage.getItem(k); return v !== null ? JSON.parse(v) : fb; } catch (e) { return fb; } },
     set: function (k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { } }
@@ -153,6 +156,7 @@ var currentlyReadingOrder = store.get('currentlyReading', null);
 var readingLog = store.get('readingLog', {});
 var readerProfile = store.get('readerProfile', {});
 if (!readerProfile || typeof readerProfile !== 'object' || Array.isArray(readerProfile)) readerProfile = {};
+readerProfile.photo = safeProfilePhoto(readerProfile.photo);
 
 function getRead(n) { var v = readProgress[n.order]; return typeof v === 'number' ? Math.max(0, Math.min(v, n.ch)) : 0; }
 
@@ -562,7 +566,20 @@ function importReaderData(input) {
         if (!backup || backup.format !== 'aka-reader-backup' || backup.version !== 1 || !backup.data || typeof backup.data !== 'object' || Array.isArray(backup.data)) {
             showToast('This is not a supported AKA reader backup.'); return;
         }
-        var allowed = APP_STORAGE_KEYS.filter(function (key) { return Object.prototype.hasOwnProperty.call(backup.data, key); });
+        var allowed = APP_STORAGE_KEYS.filter(function (key) {
+            if (!Object.prototype.hasOwnProperty.call(backup.data, key)) return false;
+            var value = backup.data[key];
+            if (key === 'readerProfile') {
+                return value && typeof value === 'object' && !Array.isArray(value) &&
+                    (value.photo == null || value.photo === '' || safeProfilePhoto(value.photo) !== '') &&
+                    (value.name == null || typeof value.name === 'string') &&
+                    (value.bio == null || typeof value.bio === 'string');
+            }
+            if (key === 'recentSearches') {
+                return Array.isArray(value) && value.every(function (term) { return typeof term === 'string'; });
+            }
+            return true;
+        });
         if (!allowed.length) { showToast('No recognized reader data was found in this backup.'); return; }
         if (!window.confirm('Restore ' + allowed.length + ' saved reader data items? This replaces matching data in this browser and reloads the page.')) return;
         try {
@@ -910,6 +927,7 @@ function openSpotlight(order) {
     }
     if (n.ch === 0) html = '<div style="text-align:center;font-family:var(--font-mono);font-size:11px;color:var(--muted);padding:10px">Chapters land here on release day.</div>';
     chList.innerHTML = html;
+    if (window.refreshOfflineButton) window.refreshOfflineButton(order);
     var bbtn = document.getElementById('spBookmarkBtn');
     if (currentlyReadingOrder === order) { bbtn.textContent = '✓ Currently Reading'; bbtn.classList.add('active'); }
     else { bbtn.textContent = '🔖 Set as Currently Reading'; bbtn.classList.remove('active'); }
@@ -1421,6 +1439,8 @@ function renderCalendar() {
    COMMAND-K SEARCH
    ============================================================ */
 var recentSearches = store.get('recentSearches', []);
+if (!Array.isArray(recentSearches)) recentSearches = [];
+recentSearches = recentSearches.filter(function (term) { return typeof term === 'string'; }).map(function (term) { return sanitize(term).slice(0, 80); }).filter(Boolean).slice(0, 5);
 var popularSearches = ['romance', 'ongoing stories', 'highest rated', 'case file: you', 'petal vol. 3'];
 var cmdkActiveIdx = -1;
 function openCmdk() {

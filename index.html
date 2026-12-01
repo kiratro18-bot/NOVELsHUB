@@ -528,7 +528,7 @@
                 <button class="pill-btn" id="clearDataBtn" onclick="confirmClearLocalData()">Clear local data</button>
             </section>
             <div class="sph-version">
-                Version 4.1 · Nov 2026
+                Version 4.2 · Dec 2026
             </div>
         </div>
     </aside>
@@ -555,6 +555,10 @@
                 <span class="cr-sub" id="spChRead"></span>
             </div>
             <div class="sp-chapters" id="spChapterList"></div>
+            <button class="sp-btn ghost" id="spOfflineBtn" type="button" data-order=""
+                onclick="toggleOfflineStory()">Save for offline reading</button>
+            <p class="cr-sub" id="spOfflineStatus" aria-live="polite">Save the chapters while online to read them later
+                without a connection.</p>
 
             <div class="sp-actions">
                 <button class="sp-btn primary" id="spReadBtn" onclick="goToNovel()">Start Reading →</button>
@@ -732,27 +736,41 @@
                     </div>
                 </div>
                 <div class="announcements-list">
-                    <aside class="case-closed-banner" aria-label="Limited-time Case File reader event">
-                        <div class="case-closed-mark" aria-hidden="true">☎</div>
-                        <div class="case-closed-copy"><span class="case-closed-kicker">LIMITED-TIME READER EVENT · ENDS
-                                NOV 24</span><strong>Answer the 2:17 AM call.</strong>
-                            <p id="cfsEventStatus">Read Chapter 1 of <em>The Silence Between Rings</em> before the next
-                                chapter arrives to earn the limited Night Shift Witness milestone.</p>
+                    <aside class="case-closed-banner" aria-label="The Petal That Falls With a Smile Vol. 4 finale announcement">
+                        <div class="case-closed-mark" aria-hidden="true">✦</div>
+                        <div class="case-closed-copy">
+                            <span class="case-closed-kicker">ANNOUNCEMENT · DEC 6</span>
+                            <strong><em>The Petal That Falls With a Smile</em> Vol. 4 ends December 6—with a surprise.</strong>
+                            <p>The final chapter is almost here. Come back for a little extra.</p>
                         </div>
-                        <button class="case-closed-action" id="cfsEventAction" type="button"
-                            onclick="joinCfsEvent()">Join the case <span aria-hidden="true">→</span></button>
+                        <a class="case-closed-action" href="./tptfwas/tptfwasv4.html">Read Vol. 4 <span aria-hidden="true">→</span></a>
                     </aside>
-                    <aside class="case-closed-banner"
-                        aria-label="The Petal That Falls With a Smile Volume 4 announcement">
-                        <div class="case-closed-mark" aria-hidden="true">↗</div>
-                        <div class="case-closed-copy"><span
-                                class="case-closed-kicker">ANNOUNCEMENT</span><strong><em>The Petal That Falls With a
-                                    Smile</em> Vol. 4 is airing now.</strong>
-                            <p>Follow the latest volume as it unfolds.</p>
+                    <article class="announcement-game" aria-labelledby="announcementGameTitle">
+                        <div class="announcement-game-heading">
+                            <div class="case-closed-mark" aria-hidden="true">✎</div>
+                            <div class="case-closed-copy">
+                                <span class="case-closed-kicker">CREATIVE CHALLENGE</span>
+                                <h3 id="announcementGameTitle">12-word plot twist</h3>
+                                <p>Make a tiny story from three unexpected ingredients.</p>
+                            </div>
                         </div>
-                        <a class="case-closed-action" href="./tptfwas/tptfwasv4.html">Read Vol. 4 <span
-                                aria-hidden="true">→</span></a>
-                    </aside>
+                        <div class="announcement-game-prompt">
+                            <span class="case-closed-kicker">YOUR INGREDIENTS</span>
+                            <div id="announcementPromptWords" class="announcement-prompt-words"></div>
+                            <button class="announcement-prompt-refresh" id="announcementPromptRefresh" type="button">New
+                                ingredients ↻</button>
+                        </div>
+                        <label class="announcement-story-label" for="announcementStoryInput">Write exactly 12 words and
+                            use all three</label>
+                        <textarea id="announcementStoryInput" class="announcement-story-input" rows="3" maxlength="180"
+                            placeholder="The station clock stopped; tomorrow arrived carrying yesterday’s letter."
+                            spellcheck="true"></textarea>
+                        <div class="announcement-game-footer">
+                            <p id="announcementStoryStatus" aria-live="polite">0 / 12 words</p>
+                            <button class="case-closed-action" id="announcementStorySubmit" type="button" disabled>Lock
+                                in story</button>
+                        </div>
+                    </article>
                 </div>
             </div>
         </section>
@@ -1327,7 +1345,7 @@
                 <p class="footer-privacy-note">Privacy note: Reading progress, profile details, and settings are stored
                     in this browser and aren’t sent to AKA. Backups are created only when you choose to export them.</p>
                 <div class="footer-bottom">
-                    <span>Filed &amp; maintained by AKA · Version 4.1 · Nov 2026</span>
+                    <span>Filed &amp; maintained by AKA · Version 4.2 · Dec 2026</span>
                     <span>Please don't repost or reupload Stories. Sharing links is always
                         appreciated.</span>
                 </div>
@@ -1376,6 +1394,8 @@
 
     <script src="novels-data.js"></script>
     <script src="script.js"></script>
+    <script src="offline.js"></script>
+    <script src="announcement-game.js"></script>
 </body>
 
 </html>
