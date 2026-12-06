@@ -1374,7 +1374,6 @@ function renderHeatmap() {
    ============================================================ */
 var upcomingReleases = [
     { date: '2026-12-08', title: "The Silence Between Rings — Chapter 3" },
-    { date: '2026-12-06', title: 'Petal Vol. 4 — chp 10 and 11' },
 ];
 var calSorted = [];
 var releaseReminders = store.get('releaseReminders', []);
