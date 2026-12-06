@@ -1173,8 +1173,16 @@ var readerAchievementDefs = [
     { id: 'reminder-three', icon: '📬', title: 'Release Day Ready', hint: 'Save three release reminders.', category: 'Collection', target: 3, metric: function (s) { return s.reminders; } },
     { id: 'search', icon: '🔎', title: 'Found It', hint: 'Use search to find a story.', category: 'Personal', target: 1, metric: function (s) { return s.searched; } },
     { id: 'share', icon: '🕊️', title: 'Pass It Along', hint: 'Share a story link with someone.', category: 'Personal', target: 1, metric: function (s) { return s.shared; } },
-    { id: 'library-secrets', icon: '🗝️', title: 'Behind the Bookcase', hint: 'Find all three hidden Library secrets.', category: 'Secrets', target: 2, metric: function (s) { return s.secrets; } }
+    { id: 'library-secrets', icon: '🗝️', title: 'Behind the Bookcase', hint: 'Find all three hidden Library secrets.', category: 'Secrets', target: 2, metric: function (s) { return s.secrets; } },
+    { id: 'christmas-chapters', icon: '🎄', title: 'A Little Christmas Cheer', hint: 'Read 3 chapters between December 6 and 26 during the Christmas season.', category: 'Seasonal', target: 3, metric: function (s) { return s.christmasRead; } },
+    { id: 'christmas-day-visit', icon: '🎁', title: 'Christmas Day Visitor', hint: 'Open the reading lounge on December 25 to collect this limited milestone.', category: 'Seasonal', target: 1, metric: function (s) { return s.christmasLogin; } }
 ];
+function christmasChaptersRead() {
+    return Object.keys(readingLog).reduce(function (total, key) {
+        var monthDay = key.slice(5);
+        return total + (monthDay >= '12-06' && monthDay <= '12-26' ? (Number(readingLog[key]) || 0) : 0);
+    }, 0);
+}
 function getReaderAchievementStats() {
     var weekdays = Object.keys(readingLog).filter(function (key) {
         if (!(Number(readingLog[key]) > 0)) return false;
@@ -1186,6 +1194,8 @@ function getReaderAchievementStats() {
     if (!discoveries || typeof discoveries !== 'object' || Array.isArray(discoveries)) discoveries = {};
     return {
         read: totalRead(),
+        christmasRead: christmasChaptersRead(),
+        christmasLogin: new Date().getMonth() === 11 && new Date().getDate() === 25 ? 1 : 0,
         completed: completedCount(),
         libraryComplete: available.length > 0 && available.every(function (novel) { return getRead(novel) >= novel.ch; }) ? 1 : 0,
         week: chaptersInLastDays(7),

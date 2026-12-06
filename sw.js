@@ -1,6 +1,6 @@
 'use strict';
 
-var SHELL_CACHE = 'aka-shell-v3';
+var SHELL_CACHE = 'aka-shell-v5';
 var RUNTIME_CACHE = 'aka-runtime-v1';
 var OFFLINE_PREFIX = 'aka-offline-story-v1-';
 var SHELL_FILES = ['./index.html', './styles.css', './redesign.css', './script.js', './novels-data.js', './offline.js', './announcement-game.js'];
@@ -82,7 +82,15 @@ self.addEventListener('message', function (event) {
 
     if (message.type === 'LIST_OFFLINE_STORIES') {
         event.waitUntil(caches.keys().then(function (keys) {
-            reply({ stories: keys.filter(function (key) { return key.indexOf(OFFLINE_PREFIX) === 0; }).map(function (key) { return Number(key.slice(OFFLINE_PREFIX.length)); }).filter(Number.isInteger) });
+            return Promise.all(keys.filter(function (key) { return key.indexOf(OFFLINE_PREFIX) === 0; }).map(function (key) {
+                return caches.open(key).then(function (cache) {
+                    return cache.keys().then(function (requests) {
+                        return { order: Number(key.slice(OFFLINE_PREFIX.length)), urls: requests.map(function (request) { return request.url; }) };
+                    });
+                });
+            }));
+        }).then(function (stories) {
+            reply({ stories: stories.filter(function (story) { return Number.isInteger(story.order); }) });
         }));
         return;
     }
@@ -131,6 +139,6 @@ self.addEventListener('message', function (event) {
             }));
         });
     }).then(function () { reply({ ok: true }); }).catch(function () {
-        return caches.delete(cacheName).then(function () { reply({ ok: false, error: 'Could not save every chapter. Check your connection and try again.' }); });
+        reply({ ok: false, error: 'Could not save every chapter. Check your connection and try again; you can retry to finish the offline copy.' });
     }));
 });

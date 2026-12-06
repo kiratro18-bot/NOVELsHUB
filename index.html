@@ -11,7 +11,7 @@
          Keep all other resource types restricted to this origin and the fonts provider. -->
     <meta http-equiv="Content-Security-Policy"
         content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; media-src 'self'; worker-src 'self'; manifest-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests;">
-    <meta name="theme-color" content="#101a25">
+    <meta name="theme-color" content="#18372c">
     <meta name="referrer" content="strict-origin-when-cross-origin">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link
@@ -353,6 +353,202 @@
             color: rgba(77, 123, 145, .28);
         }
 
+        /* Christmas palette: evergreen, cranberry, candlelight and warm snow. */
+        :root body.editorial:not(.light) {
+            --void: #10271c;
+            --void-2: #173524;
+            --void-3: #21462f;
+            --panel: rgba(236, 225, 200, .055);
+            --panel-2: rgba(236, 225, 200, .09);
+            --panel-solid: #1b3028;
+            --panel-border: rgba(229, 215, 184, .14);
+            --panel-border-strong: rgba(229, 215, 184, .25);
+            --ink: #f7f0df;
+            --ink-soft: #d6cdb8;
+            --muted: #b1aa94;
+            --muted-dim: #858575;
+            --rose: #e34a53;
+            --accent-2: #bf303b;
+            --accent-rgb: 227, 74, 83;
+            --gold: #e9c77f;
+            --frost-surface: rgba(27, 48, 40, .88);
+            --rose-dim: rgba(var(--accent-rgb), .16);
+            --gold-dim: rgba(233, 199, 127, .14);
+            --cl-bg: #10271c;
+            --cl-surface: #1b3028;
+            --cl-well: #0e1b17;
+            --cl-ink: #f7f0df;
+            --cl-ink-soft: #d6cdb8;
+            --cl-muted: #b1aa94;
+            --cl-on-accent: #fff8eb;
+            background-color: #10271c;
+            background-image: radial-gradient(ellipse at 18% -10%, rgba(50, 132, 76, .3), transparent 46%), radial-gradient(ellipse at 88% 4%, rgba(191, 48, 59, .2), transparent 38%);
+        }
+
+        :root body.editorial.light {
+            --void: #f1ebda;
+            --void-2: #faf5e7;
+            --void-3: #e7dec8;
+            --panel: rgba(255, 255, 255, .64);
+            --panel-2: rgba(255, 255, 255, .84);
+            --panel-solid: #fffaf0;
+            --panel-border: rgba(48, 79, 58, .15);
+            --panel-border-strong: rgba(48, 79, 58, .24);
+            --ink: #263b2e;
+            --ink-soft: #536451;
+            --muted: #737d68;
+            --muted-dim: #929985;
+            --rose: #b62835;
+            --accent-2: #8f1f2b;
+            --accent-rgb: 182, 40, 53;
+            --gold: #a57935;
+            --frost-surface: rgba(255, 250, 240, .9);
+            --rose-dim: rgba(var(--accent-rgb), .13);
+            --gold-dim: rgba(165, 121, 53, .14);
+            --cl-bg: #f1ebda;
+            --cl-surface: #fffaf0;
+            --cl-well: #e7dec8;
+            --cl-ink: #263b2e;
+            --cl-ink-soft: #536451;
+            --cl-muted: #737d68;
+            --cl-on-accent: #fffaf0;
+            background-color: #f1ebda;
+            background-image: radial-gradient(ellipse at 10% 8%, rgba(178, 200, 157, .24), transparent 30rem), radial-gradient(ellipse at 92% 46%, rgba(225, 190, 152, .22), transparent 34rem);
+        }
+
+        :root body.editorial[data-theme] {
+            --rose: #e34a53;
+            --accent-2: #bf303b;
+            --accent-rgb: 227, 74, 83;
+        }
+
+        :root body.editorial.light[data-theme] {
+            --rose: #b62835;
+            --accent-2: #8f1f2b;
+            --accent-rgb: 182, 40, 53;
+        }
+
+        :root body.editorial .site-nav {
+            background-color: rgba(20, 37, 31, .93);
+        }
+
+        :root body.editorial.light .site-nav {
+            background-color: rgba(250, 245, 231, .94);
+        }
+
+        :root body.editorial .hero-feature::after {
+            color: rgba(240, 224, 188, .48);
+        }
+
+        :root body.editorial.light .hero-feature::after {
+            color: rgba(255, 248, 227, .78);
+        }
+
+        :root body.editorial :is(button, a, input, select, textarea):focus-visible {
+            outline-color: #e9c77f;
+        }
+
+        :root body.editorial .nav-brand-mark {
+            color: #fff8e8;
+            background: #b92e3a;
+        }
+
+        :root body.editorial .cta-primary {
+            color: #fff8e8;
+            background: #bd303b;
+            border-color: #d4444d;
+        }
+
+        :root body.editorial .cta-primary:hover {
+            background: #d13a45;
+            border-color: #e75a60;
+        }
+
+        :root body.editorial .trend-badge {
+            color: #ffe9ad;
+            border-color: rgba(227, 74, 83, .6);
+            background: rgba(123, 28, 39, .74);
+        }
+
+        :root body.editorial .section-title em {
+            color: var(--rose);
+        }
+
+        :root body.editorial::before,
+        :root body.editorial::after {
+            content: "✦";
+            color: rgba(255, 246, 220, .54);
+            text-shadow: 13vw 18vh 0 rgba(255, 246, 220, .45), 29vw 62vh 0 rgba(227, 74, 83, .42), 52vw 37vh 0 rgba(255, 246, 220, .44), 73vw 80vh 0 rgba(50, 132, 76, .45), 88vw 26vh 0 rgba(255, 246, 220, .44), 8vw 74vh 0 rgba(227, 74, 83, .36), 64vw 9vh 0 rgba(50, 132, 76, .4), 94vw 58vh 0 rgba(255, 246, 220, .36);
+        }
+
+        :root body.editorial.light::before,
+        :root body.editorial.light::after {
+            color: rgba(95, 118, 76, .32);
+        }
+
+        :root body.editorial .christmas-event {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            padding: 20px;
+            overflow: hidden;
+            border: 1px solid rgba(233, 199, 127, .32);
+            border-radius: var(--r-lg);
+            background: linear-gradient(110deg, #1d663b 0%, #195331 48%, #a92837 100%);
+            box-shadow: var(--shadow-glass);
+            color: #fff8e8;
+        }
+
+        :root body.editorial .christmas-event-mark {
+            display: grid;
+            place-items: center;
+            flex: 0 0 42px;
+            width: 42px;
+            height: 42px;
+            border: 1px solid rgba(255, 239, 201, .4);
+            border-radius: 50%;
+            color: #f4d98f;
+            font-size: 21px;
+        }
+
+        :root body.editorial .christmas-event .case-closed-copy {
+            flex: 1;
+            min-width: 0;
+        }
+
+        :root body.editorial .christmas-event .case-closed-kicker {
+            color: #f4d98f;
+        }
+
+        :root body.editorial .christmas-event .case-closed-copy strong {
+            color: #fff8e8;
+        }
+
+        :root body.editorial .christmas-event .case-closed-copy p {
+            color: rgba(255, 248, 232, .82);
+        }
+
+        :root body.editorial .christmas-event .case-closed-action {
+            flex: 0 0 auto;
+            border-color: rgba(255, 239, 201, .46);
+            color: #fff8e8;
+        }
+
+        :root body.editorial .christmas-event .case-closed-action:hover {
+            background: rgba(255, 248, 232, .12);
+        }
+
+        @media (max-width: 640px) {
+            :root body.editorial .christmas-event {
+                align-items: flex-start;
+                flex-wrap: wrap;
+            }
+
+            :root body.editorial .christmas-event .case-closed-action {
+                margin-left: 58px;
+            }
+        }
+
         :root.exclusive-scrollbar {
             --exclusive-scroll-track: #172936;
             --exclusive-scroll-thumb: #5e9cb5;
@@ -363,6 +559,18 @@
             --exclusive-scroll-track: #dce8ef;
             --exclusive-scroll-thumb: #397d98;
             --exclusive-scroll-thumb-hover: #245a70;
+        }
+
+        :root.exclusive-scrollbar {
+            --exclusive-scroll-track: #14251f;
+            --exclusive-scroll-thumb: #648c68;
+            --exclusive-scroll-thumb-hover: #c75b5b;
+        }
+
+        :root.exclusive-scrollbar.light-scrollbar {
+            --exclusive-scroll-track: #e7dec8;
+            --exclusive-scroll-thumb: #63815d;
+            --exclusive-scroll-thumb-hover: #a83e49;
         }
 
         @keyframes aka-winter-fall {
@@ -736,41 +944,27 @@
                     </div>
                 </div>
                 <div class="announcements-list">
-                    <aside class="case-closed-banner" aria-label="The Petal That Falls With a Smile Vol. 4 finale announcement">
+                    <aside class="christmas-event" aria-label="Christmas reading event, December 6 to 26">
+                        <div class="christmas-event-mark" aria-hidden="true">✦</div>
+                        <div class="case-closed-copy">
+                            <span class="case-closed-kicker">CHRISTMAS READING EVENT · DEC 6–26</span>
+                            <strong>18 Days of Christmas Reading</strong>
+                            <p>Choose a story and read a little each day. Start with one chapter and make the season
+                                your own.</p>
+                        </div>
+                        <a class="case-closed-action" href="#catalog">Choose a story <span
+                                aria-hidden="true">→</span></a>
+                    </aside>
+                    <aside class="case-closed-banner" aria-label="Nao's side story announcement">
                         <div class="case-closed-mark" aria-hidden="true">✦</div>
                         <div class="case-closed-copy">
-                            <span class="case-closed-kicker">ANNOUNCEMENT · DEC 6</span>
-                            <strong><em>The Petal That Falls With a Smile</em> Vol. 4 ends December 6—with a surprise.</strong>
-                            <p>The final chapter is almost here. Come back for a little extra.</p>
+                            <span class="case-closed-kicker">ANNOUNCEMENT</span>
+                            <strong>Nao’s side story is confirmed.</strong>
+                            <p>Her story will continue in a new side story.</p>
                         </div>
-                        <a class="case-closed-action" href="./tptfwas/tptfwasv4.html">Read Vol. 4 <span aria-hidden="true">→</span></a>
+                        <a class="case-closed-action" href="./tptfwas/tptfwasv4.html">Explore the series <span
+                                aria-hidden="true">→</span></a>
                     </aside>
-                    <article class="announcement-game" aria-labelledby="announcementGameTitle">
-                        <div class="announcement-game-heading">
-                            <div class="case-closed-mark" aria-hidden="true">✎</div>
-                            <div class="case-closed-copy">
-                                <span class="case-closed-kicker">CREATIVE CHALLENGE</span>
-                                <h3 id="announcementGameTitle">12-word plot twist</h3>
-                                <p>Make a tiny story from three unexpected ingredients.</p>
-                            </div>
-                        </div>
-                        <div class="announcement-game-prompt">
-                            <span class="case-closed-kicker">YOUR INGREDIENTS</span>
-                            <div id="announcementPromptWords" class="announcement-prompt-words"></div>
-                            <button class="announcement-prompt-refresh" id="announcementPromptRefresh" type="button">New
-                                ingredients ↻</button>
-                        </div>
-                        <label class="announcement-story-label" for="announcementStoryInput">Write exactly 12 words and
-                            use all three</label>
-                        <textarea id="announcementStoryInput" class="announcement-story-input" rows="3" maxlength="180"
-                            placeholder="The station clock stopped; tomorrow arrived carrying yesterday’s letter."
-                            spellcheck="true"></textarea>
-                        <div class="announcement-game-footer">
-                            <p id="announcementStoryStatus" aria-live="polite">0 / 12 words</p>
-                            <button class="case-closed-action" id="announcementStorySubmit" type="button" disabled>Lock
-                                in story</button>
-                        </div>
-                    </article>
                 </div>
             </div>
         </section>
@@ -1217,7 +1411,7 @@
                     <div class="achievement-header-actions">
                         <div class="achievement-total-card" aria-live="polite">
                             <span class="achievement-total-icon" aria-hidden="true">✦</span>
-                            <span><strong id="achievementCount">0 <i>/ 23</i></strong><small>milestones
+                            <span><strong id="achievementCount">0 <i>/ 25</i></strong><small>milestones
                                     earned</small></span>
                         </div>
                     </div>
@@ -1227,15 +1421,15 @@
                         <div class="achievement-progress-copy"><span id="achievementProgressLabel">Your collection is
                                 just beginning</span><span id="achievementProgressPercent">0%</span></div>
                         <div class="achievement-progress-track" role="progressbar" id="achievementProgressBar"
-                            aria-label="Achievement collection progress" aria-valuemin="0" aria-valuemax="23"
+                            aria-label="Achievement collection progress" aria-valuemin="0" aria-valuemax="25"
                             aria-valuenow="0"><span id="achievementProgressFill"></span></div>
                         <div class="achievement-filter-row" role="group" aria-label="Filter milestones">
                             <button class="achievement-filter active" type="button" data-achievement-filter="all"
-                                aria-pressed="true">All <span id="achievementAllCount">23</span></button>
+                                aria-pressed="true">All <span id="achievementAllCount">25</span></button>
                             <button class="achievement-filter" type="button" data-achievement-filter="earned"
                                 aria-pressed="false">Earned <span id="achievementEarnedCount">0</span></button>
                             <button class="achievement-filter" type="button" data-achievement-filter="locked"
-                                aria-pressed="false">Still ahead <span id="achievementLockedCount">23</span></button>
+                                aria-pressed="false">Still ahead <span id="achievementLockedCount">25</span></button>
                         </div>
                     </div>
                     <div class="achievement-grid" id="achievementGrid" aria-live="polite">
@@ -1395,7 +1589,6 @@
     <script src="novels-data.js"></script>
     <script src="script.js"></script>
     <script src="offline.js"></script>
-    <script src="announcement-game.js"></script>
 </body>
 
 </html>

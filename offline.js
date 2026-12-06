@@ -23,14 +23,15 @@
         });
     }
 
-    function updateButton(order, saved, status) {
+    function updateButton(order, saved, status, updateNeeded) {
         var button = document.getElementById('spOfflineBtn');
         var note = document.getElementById('spOfflineStatus');
         if (!button || Number(button.dataset.order) !== Number(order)) return;
         button.disabled = !supported;
-        button.textContent = saved ? 'Remove offline copy' : 'Save for offline reading';
+        button.dataset.updateNeeded = saved && updateNeeded ? 'true' : 'false';
+        button.textContent = saved ? (updateNeeded ? 'Update offline copy' : 'Remove offline copy') : 'Save for offline reading';
         button.classList.toggle('active', saved);
-        if (note) note.textContent = status || (saved ? 'Saved on this device for offline reading.' : 'Save the chapters while online to read them later without a connection.');
+        if (note) note.textContent = status || (saved ? (updateNeeded ? 'New chapters are available to add to this device.' : 'Saved on this device for offline reading.') : 'Save the chapters while online to read them later without a connection.');
     }
 
     window.refreshOfflineButton = function (order) {
@@ -40,8 +41,12 @@
         button.dataset.order = String(targetOrder || '');
         if (!targetOrder) return;
         button.disabled = true;
+        var novel = window.novels && window.novels.find(function (item) { return item.order === targetOrder; });
         workerMessage({ type: 'LIST_OFFLINE_STORIES' }).then(function (result) {
-            updateButton(targetOrder, (result.stories || []).indexOf(targetOrder) !== -1);
+            var savedStory = (result.stories || []).find(function (story) { return story.order === targetOrder; });
+            var chapterUrls = novel && (novel.chapterLinks || [novel.link]) || [];
+            var updateNeeded = !!savedStory && chapterUrls.some(function (url) { return savedStory.urls.indexOf(new URL(url, window.location.href).href) === -1; });
+            updateButton(targetOrder, !!savedStory, null, updateNeeded);
         }).catch(function () {
             var status = supported ? 'Open the site online once to enable offline reading.' :
                 ('serviceWorker' in navigator ? 'Offline reading needs a secure HTTPS connection.' : 'Offline reading is not supported in this browser.');
@@ -55,18 +60,20 @@
         var novel = window.novels && window.novels.find(function (item) { return item.order === order; });
         if (!button || !novel || !novel.ch) return;
         var saved = button.classList.contains('active');
+        var updateNeeded = button.dataset.updateNeeded === 'true';
         button.disabled = true;
         button.textContent = saved ? 'Removing…' : 'Saving chapters…';
         var note = document.getElementById('spOfflineStatus');
         if (note) note.textContent = saved ? 'Removing the saved chapters from this device…' : 'Downloading chapter pages for offline reading…';
-        var operation = saved
+        var removing = saved && !updateNeeded;
+        var operation = removing
             ? workerMessage({ type: 'REMOVE_OFFLINE_STORY', order: order })
             : workerMessage({ type: 'SAVE_OFFLINE_STORY', order: order, urls: novel.chapterLinks || [novel.link] });
         operation.then(function (result) {
             if (!result.ok) throw new Error(result.error || 'Could not update offline chapters.');
-            updateButton(order, !saved);
+            updateButton(order, !removing);
         }).catch(function (error) {
-            updateButton(order, saved, error.message || 'Could not update offline chapters.');
+            updateButton(order, saved, error.message || 'Could not update offline chapters.', updateNeeded);
         });
     };
 
