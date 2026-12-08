@@ -1373,7 +1373,7 @@ function renderHeatmap() {
    CALENDAR
    ============================================================ */
 var upcomingReleases = [
-    { date: '2026-12-08', title: "The Silence Between Rings — Chapter 3" },
+    { date: '2026-12-22', title: "The Silence Between Rings — Chapter 4" },
 ];
 var calSorted = [];
 var releaseReminders = store.get('releaseReminders', []);
