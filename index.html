@@ -1,0 +1,1594 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Novels by AKA — Original Fiction Reading Lounge</title>
+    <meta name="description"
+        content="Original fiction by AKA. Romance, drama, and slice-of-life novels, reimagined as a living reading dashboard." />
+    <!-- 'unsafe-inline' remains necessary for this legacy page's inline handlers/styles.
+         Keep all other resource types restricted to this origin and the fonts provider. -->
+    <meta http-equiv="Content-Security-Policy"
+        content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; media-src 'self'; worker-src 'self'; manifest-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests;">
+    <meta name="theme-color" content="#18372c">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,400;1,9..144,500;1,9..144,600&family=Sora:wght@300;400;500;600;700;800&family=Source+Serif+4:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@400;500;600&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="redesign.css">
+    <meta name="google-site-verification" content="CjtMMlctLjvkx0nCfKICKUhFmq-v7zvq7Fznj-fMKTw" />
+    <style>
+        *,
+        *::before,
+        *::after {
+            -webkit-tap-highlight-color: transparent;
+        }
+    </style>
+    <style>
+        /* Winter color layer: keeps the existing layout and only changes its palette and surfaces. */
+        :root body.editorial:not(.light) {
+            --void: #101a25;
+            --void-2: #152432;
+            --void-3: #203442;
+            --panel: rgba(201, 225, 237, .065);
+            --panel-2: rgba(201, 225, 237, .105);
+            --panel-solid: #172936;
+            --panel-border: rgba(196, 222, 235, .15);
+            --panel-border-strong: rgba(196, 222, 235, .25);
+            --ink: #eef5f8;
+            --ink-soft: #c4d2dc;
+            --muted: #93a7b5;
+            --muted-dim: #718694;
+            --rose: #72b5cc;
+            --accent-2: #4d8da8;
+            --accent-rgb: 114, 181, 204;
+            --gold: #a7bdc9;
+            --frost-surface: rgba(23, 41, 54, .82);
+            --rose-dim: rgba(var(--accent-rgb), .16);
+            --gold-dim: rgba(167, 189, 201, .14);
+            --cl-bg: #101a25;
+            --cl-surface: #172936;
+            --cl-well: #0b141d;
+            --cl-hi: rgba(201, 225, 237, .09);
+            --cl-lo: rgba(0, 0, 0, .3);
+            --cl-drop: rgba(0, 0, 0, .32);
+            --cl-ink: #eef5f8;
+            --cl-ink-soft: #c4d2dc;
+            --cl-muted: #93a7b5;
+            --cl-on-accent: #10212c;
+            --shadow-glass: 0 10px 32px rgba(3, 13, 22, .3);
+            --shadow-lift: 0 18px 46px rgba(3, 13, 22, .36);
+            color: var(--ink);
+            color-scheme: dark;
+            background-color: #101a25;
+            background-image:
+                radial-gradient(ellipse at 18% -10%, rgba(114, 181, 204, .16), transparent 46%),
+                radial-gradient(ellipse at 88% 4%, rgba(91, 147, 173, .09), transparent 38%);
+        }
+
+        :root body.editorial.light {
+            --void: #e9f1f6;
+            --void-2: #f6fafc;
+            --void-3: #dce8ef;
+            --panel: rgba(255, 255, 255, .62);
+            --panel-2: rgba(255, 255, 255, .82);
+            --panel-solid: #f7fafc;
+            --panel-border: rgba(49, 82, 102, .14);
+            --panel-border-strong: rgba(49, 82, 102, .23);
+            --ink: #1b2c3a;
+            --ink-soft: #4c6271;
+            --muted: #687f8e;
+            --muted-dim: #879aa7;
+            --rose: #397d98;
+            --accent-2: #5a9ab3;
+            --accent-rgb: 57, 125, 152;
+            --gold: #8199a8;
+            --frost-surface: rgba(247, 250, 252, .84);
+            --rose-dim: rgba(var(--accent-rgb), .14);
+            --gold-dim: rgba(129, 153, 168, .14);
+            --cl-bg: #e9f1f6;
+            --cl-surface: #f7fafc;
+            --cl-well: #dce8ef;
+            --cl-hi: rgba(255, 255, 255, .92);
+            --cl-lo: rgba(24, 49, 66, .1);
+            --cl-drop: rgba(24, 49, 66, .13);
+            --cl-ink: #1b2c3a;
+            --cl-ink-soft: #4c6271;
+            --cl-muted: #687f8e;
+            --cl-on-accent: #f7fafc;
+            --shadow-glass: 0 8px 26px rgba(31, 63, 82, .09);
+            --shadow-lift: 0 16px 38px rgba(31, 63, 82, .14);
+            color: var(--ink);
+            color-scheme: light;
+            background-color: #e9f1f6;
+            background-image:
+                radial-gradient(ellipse at 10% 8%, rgba(158, 204, 221, .2), transparent 30rem),
+                radial-gradient(ellipse at 92% 46%, rgba(208, 226, 237, .32), transparent 34rem);
+            background-attachment: fixed;
+        }
+
+        /* Keep the existing accent selector functional while keeping every choice wintry. */
+        :root body.editorial[data-theme="blue"] {
+            --rose: #79bde0;
+            --accent-2: #4d8daa;
+            --accent-rgb: 121, 189, 224;
+        }
+
+        :root body.editorial[data-theme="red"] {
+            --rose: #88b5c8;
+            --accent-2: #4d8197;
+            --accent-rgb: 136, 181, 200;
+        }
+
+        :root body.editorial[data-theme="violet"] {
+            --rose: #a3c6df;
+            --accent-2: #6b91b0;
+            --accent-rgb: 163, 198, 223;
+        }
+
+        :root body.editorial[data-theme="gold"] {
+            --rose: #91b6c7;
+            --accent-2: #5e879b;
+            --accent-rgb: 145, 182, 199;
+        }
+
+        :root body.editorial[data-theme="teal"] {
+            --rose: #72bdc8;
+            --accent-2: #438b99;
+            --accent-rgb: 114, 189, 200;
+        }
+
+        :root body.editorial[data-theme="emerald"] {
+            --rose: #79b7b9;
+            --accent-2: #4a8589;
+            --accent-rgb: 121, 183, 185;
+        }
+
+        :root body.editorial[data-theme="cyan"] {
+            --rose: #65baca;
+            --accent-2: #438b9c;
+            --accent-rgb: 101, 186, 202;
+        }
+
+        :root body.editorial.light[data-theme="blue"] {
+            --rose: #326f8a;
+            --accent-2: #548fa9;
+            --accent-rgb: 50, 111, 138;
+        }
+
+        :root body.editorial.light[data-theme="red"] {
+            --rose: #3e7187;
+            --accent-2: #5b8da1;
+            --accent-rgb: 62, 113, 135;
+        }
+
+        :root body.editorial.light[data-theme="violet"] {
+            --rose: #4e7394;
+            --accent-2: #6a91b0;
+            --accent-rgb: 78, 115, 148;
+        }
+
+        :root body.editorial.light[data-theme="gold"] {
+            --rose: #426f84;
+            --accent-2: #628da2;
+            --accent-rgb: 66, 111, 132;
+        }
+
+        :root body.editorial.light[data-theme="teal"] {
+            --rose: #28798a;
+            --accent-2: #4d9aa9;
+            --accent-rgb: 40, 121, 138;
+        }
+
+        :root body.editorial.light[data-theme="emerald"] {
+            --rose: #347985;
+            --accent-2: #5a9ba3;
+            --accent-rgb: 52, 121, 133;
+        }
+
+        :root body.editorial.light[data-theme="cyan"] {
+            --rose: #26768c;
+            --accent-2: #5094a8;
+            --accent-rgb: 38, 118, 140;
+        }
+
+        /* Frost existing surfaces without changing their size, placement, or interaction. */
+        :root body.editorial .glass,
+        :root body.editorial .hero-card,
+        :root body.editorial .stat-tile,
+        :root body.editorial .mood-card,
+        :root body.editorial .side-card,
+        :root body.editorial .milestone-tile,
+        :root body.editorial .news-item,
+        :root body.editorial .footer-panel,
+        :root body.editorial .queue-card,
+        :root body.editorial .settings-panel,
+        :root body.editorial .spotlight-panel,
+        :root body.editorial .reader-mode-panel,
+        :root body.editorial .cmdk-panel,
+        :root body.editorial .browser-dock,
+        :root body.editorial .nav-dock {
+            border-color: var(--panel-border);
+            background-color: var(--frost-surface);
+            -webkit-backdrop-filter: blur(14px);
+            backdrop-filter: blur(14px);
+        }
+
+        :root body.editorial .glass,
+        :root body.editorial .hero-card,
+        :root body.editorial .stat-tile,
+        :root body.editorial .mood-card,
+        :root body.editorial .side-card,
+        :root body.editorial .milestone-tile,
+        :root body.editorial .news-item,
+        :root body.editorial .footer-panel,
+        :root body.editorial .queue-card,
+        :root body.editorial .novel-card,
+        :root body.editorial .cal-item,
+        :root body.editorial .story-world-card,
+        :root body.editorial .settings-panel,
+        :root body.editorial .spotlight-panel,
+        :root body.editorial .reader-mode-panel,
+        :root body.editorial .cmdk-panel,
+        :root body.editorial .browser-dock,
+        :root body.editorial .nav-dock {
+            background-color: var(--frost-surface);
+        }
+
+        :root body.editorial .hero-feature {
+            border-color: rgba(183, 220, 234, .28);
+            box-shadow: inset 0 1px 0 rgba(238, 248, 251, .18), 0 24px 64px rgba(4, 15, 25, .3);
+        }
+
+        :root body.editorial .hero-feature::after {
+            color: rgba(201, 231, 240, .34);
+            content: "❄";
+        }
+
+        :root body.editorial.light .hero-feature::after {
+            color: rgba(220, 241, 247, .7);
+        }
+
+        :root body.editorial .hero-feature-bg::after {
+            background: linear-gradient(180deg, rgba(10, 24, 36, .04), rgba(10, 24, 36, .36) 48%, rgba(10, 24, 36, .88));
+        }
+
+        :root body.editorial.light .hero-feature-bg::after {
+            background: linear-gradient(180deg, rgba(13, 32, 46, .03), rgba(13, 32, 46, .28) 48%, rgba(13, 32, 46, .84));
+        }
+
+        :root body.editorial .site-nav {
+            background-color: rgba(16, 26, 37, .9);
+            border-bottom-color: rgba(196, 222, 235, .13);
+            -webkit-backdrop-filter: blur(16px);
+            backdrop-filter: blur(16px);
+        }
+
+        :root body.editorial.light .site-nav {
+            background-color: rgba(241, 247, 250, .9);
+        }
+
+        :root body.editorial .novel-card,
+        :root body.editorial .queue-card,
+        :root body.editorial .milestone-tile,
+        :root body.editorial .cal-item,
+        :root body.editorial .story-world-card {
+            border-color: var(--panel-border);
+            box-shadow: 0 10px 28px rgba(7, 21, 31, .16);
+        }
+
+        :root body.editorial.light .novel-card,
+        :root body.editorial.light .queue-card,
+        :root body.editorial.light .milestone-tile,
+        :root body.editorial.light .cal-item,
+        :root body.editorial.light .story-world-card {
+            box-shadow: 0 10px 26px rgba(34, 67, 86, .08);
+        }
+
+        :root body.editorial :is(button, a, input, select, textarea):focus-visible {
+            outline-color: #8ed3e5;
+            outline-offset: 3px;
+        }
+
+        :root body.editorial :is(button, .novel-card, .pill-btn, .cta, .sp-btn):hover {
+            border-color: rgba(var(--accent-rgb), .58);
+        }
+
+        :root body.editorial input,
+        :root body.editorial select,
+        :root body.editorial textarea {
+            border-color: var(--panel-border-strong);
+        }
+
+        :root body.editorial {
+            isolation: isolate;
+        }
+
+        :root body.editorial::before,
+        :root body.editorial::after {
+            position: fixed;
+            inset: -10% 0 auto;
+            z-index: 20;
+            width: 100%;
+            height: 120%;
+            pointer-events: none;
+            content: "❄";
+            color: rgba(239, 250, 255, .56);
+            font-family: "Segoe UI Symbol", "Noto Sans Symbols 2", sans-serif;
+            font-size: 14px;
+            text-shadow:
+                13vw 18vh 0 rgba(239, 250, 255, .56),
+                29vw 62vh 0 rgba(173, 215, 232, .48),
+                52vw 37vh 0 rgba(239, 250, 255, .5),
+                73vw 80vh 0 rgba(173, 215, 232, .42),
+                88vw 26vh 0 rgba(239, 250, 255, .5),
+                8vw 74vh 0 rgba(239, 250, 255, .42),
+                64vw 9vh 0 rgba(173, 215, 232, .46),
+                94vw 58vh 0 rgba(239, 250, 255, .4);
+            animation: aka-winter-fall 56s linear infinite;
+        }
+
+        :root body.editorial::after {
+            opacity: .52;
+            font-size: 11px;
+            text-shadow:
+                7vw 40vh 0 rgba(239, 250, 255, .4),
+                23vw 12vh 0 rgba(173, 215, 232, .36),
+                41vw 86vh 0 rgba(239, 250, 255, .38),
+                61vw 53vh 0 rgba(173, 215, 232, .34),
+                79vw 6vh 0 rgba(239, 250, 255, .4),
+                97vw 71vh 0 rgba(173, 215, 232, .34);
+            animation-duration: 78s;
+            animation-direction: reverse;
+        }
+
+        :root body.editorial.light::before,
+        :root body.editorial.light::after {
+            color: rgba(77, 123, 145, .28);
+        }
+
+        /* Christmas palette: evergreen, cranberry, candlelight and warm snow. */
+        :root body.editorial:not(.light) {
+            --void: #10271c;
+            --void-2: #173524;
+            --void-3: #21462f;
+            --panel: rgba(236, 225, 200, .055);
+            --panel-2: rgba(236, 225, 200, .09);
+            --panel-solid: #1b3028;
+            --panel-border: rgba(229, 215, 184, .14);
+            --panel-border-strong: rgba(229, 215, 184, .25);
+            --ink: #f7f0df;
+            --ink-soft: #d6cdb8;
+            --muted: #b1aa94;
+            --muted-dim: #858575;
+            --rose: #e34a53;
+            --accent-2: #bf303b;
+            --accent-rgb: 227, 74, 83;
+            --gold: #e9c77f;
+            --frost-surface: rgba(27, 48, 40, .88);
+            --rose-dim: rgba(var(--accent-rgb), .16);
+            --gold-dim: rgba(233, 199, 127, .14);
+            --cl-bg: #10271c;
+            --cl-surface: #1b3028;
+            --cl-well: #0e1b17;
+            --cl-ink: #f7f0df;
+            --cl-ink-soft: #d6cdb8;
+            --cl-muted: #b1aa94;
+            --cl-on-accent: #fff8eb;
+            background-color: #10271c;
+            background-image: radial-gradient(ellipse at 18% -10%, rgba(50, 132, 76, .3), transparent 46%), radial-gradient(ellipse at 88% 4%, rgba(191, 48, 59, .2), transparent 38%);
+        }
+
+        :root body.editorial.light {
+            --void: #f1ebda;
+            --void-2: #faf5e7;
+            --void-3: #e7dec8;
+            --panel: rgba(255, 255, 255, .64);
+            --panel-2: rgba(255, 255, 255, .84);
+            --panel-solid: #fffaf0;
+            --panel-border: rgba(48, 79, 58, .15);
+            --panel-border-strong: rgba(48, 79, 58, .24);
+            --ink: #263b2e;
+            --ink-soft: #536451;
+            --muted: #737d68;
+            --muted-dim: #929985;
+            --rose: #b62835;
+            --accent-2: #8f1f2b;
+            --accent-rgb: 182, 40, 53;
+            --gold: #a57935;
+            --frost-surface: rgba(255, 250, 240, .9);
+            --rose-dim: rgba(var(--accent-rgb), .13);
+            --gold-dim: rgba(165, 121, 53, .14);
+            --cl-bg: #f1ebda;
+            --cl-surface: #fffaf0;
+            --cl-well: #e7dec8;
+            --cl-ink: #263b2e;
+            --cl-ink-soft: #536451;
+            --cl-muted: #737d68;
+            --cl-on-accent: #fffaf0;
+            background-color: #f1ebda;
+            background-image: radial-gradient(ellipse at 10% 8%, rgba(178, 200, 157, .24), transparent 30rem), radial-gradient(ellipse at 92% 46%, rgba(225, 190, 152, .22), transparent 34rem);
+        }
+
+        :root body.editorial[data-theme] {
+            --rose: #e34a53;
+            --accent-2: #bf303b;
+            --accent-rgb: 227, 74, 83;
+        }
+
+        :root body.editorial.light[data-theme] {
+            --rose: #b62835;
+            --accent-2: #8f1f2b;
+            --accent-rgb: 182, 40, 53;
+        }
+
+        :root body.editorial .site-nav {
+            background-color: rgba(20, 37, 31, .93);
+        }
+
+        :root body.editorial.light .site-nav {
+            background-color: rgba(250, 245, 231, .94);
+        }
+
+        :root body.editorial .hero-feature::after {
+            color: rgba(240, 224, 188, .48);
+        }
+
+        :root body.editorial.light .hero-feature::after {
+            color: rgba(255, 248, 227, .78);
+        }
+
+        :root body.editorial :is(button, a, input, select, textarea):focus-visible {
+            outline-color: #e9c77f;
+        }
+
+        :root body.editorial .nav-brand-mark {
+            color: #fff8e8;
+            background: #b92e3a;
+        }
+
+        :root body.editorial .cta-primary {
+            color: #fff8e8;
+            background: #bd303b;
+            border-color: #d4444d;
+        }
+
+        :root body.editorial .cta-primary:hover {
+            background: #d13a45;
+            border-color: #e75a60;
+        }
+
+        :root body.editorial .trend-badge {
+            color: #ffe9ad;
+            border-color: rgba(227, 74, 83, .6);
+            background: rgba(123, 28, 39, .74);
+        }
+
+        :root body.editorial .section-title em {
+            color: var(--rose);
+        }
+
+        :root body.editorial::before,
+        :root body.editorial::after {
+            content: "✦";
+            color: rgba(255, 246, 220, .54);
+            text-shadow: 13vw 18vh 0 rgba(255, 246, 220, .45), 29vw 62vh 0 rgba(227, 74, 83, .42), 52vw 37vh 0 rgba(255, 246, 220, .44), 73vw 80vh 0 rgba(50, 132, 76, .45), 88vw 26vh 0 rgba(255, 246, 220, .44), 8vw 74vh 0 rgba(227, 74, 83, .36), 64vw 9vh 0 rgba(50, 132, 76, .4), 94vw 58vh 0 rgba(255, 246, 220, .36);
+        }
+
+        :root body.editorial.light::before,
+        :root body.editorial.light::after {
+            color: rgba(95, 118, 76, .32);
+        }
+
+        :root body.editorial .christmas-event {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            padding: 20px;
+            overflow: hidden;
+            border: 1px solid rgba(233, 199, 127, .32);
+            border-radius: var(--r-lg);
+            background: linear-gradient(110deg, #1d663b 0%, #195331 48%, #a92837 100%);
+            box-shadow: var(--shadow-glass);
+            color: #fff8e8;
+        }
+
+        :root body.editorial .christmas-event-mark {
+            display: grid;
+            place-items: center;
+            flex: 0 0 42px;
+            width: 42px;
+            height: 42px;
+            border: 1px solid rgba(255, 239, 201, .4);
+            border-radius: 50%;
+            color: #f4d98f;
+            font-size: 21px;
+        }
+
+        :root body.editorial .christmas-event .case-closed-copy {
+            flex: 1;
+            min-width: 0;
+        }
+
+        :root body.editorial .christmas-event .case-closed-kicker {
+            color: #f4d98f;
+        }
+
+        :root body.editorial .christmas-event .case-closed-copy strong {
+            color: #fff8e8;
+        }
+
+        :root body.editorial .christmas-event .case-closed-copy p {
+            color: rgba(255, 248, 232, .82);
+        }
+
+        :root body.editorial .christmas-event .case-closed-action {
+            flex: 0 0 auto;
+            border-color: rgba(255, 239, 201, .46);
+            color: #fff8e8;
+        }
+
+        :root body.editorial .christmas-event .case-closed-action:hover {
+            background: rgba(255, 248, 232, .12);
+        }
+
+        @media (max-width: 640px) {
+            :root body.editorial .christmas-event {
+                align-items: flex-start;
+                flex-wrap: wrap;
+            }
+
+            :root body.editorial .christmas-event .case-closed-action {
+                margin-left: 58px;
+            }
+        }
+
+        :root.exclusive-scrollbar {
+            --exclusive-scroll-track: #172936;
+            --exclusive-scroll-thumb: #5e9cb5;
+            --exclusive-scroll-thumb-hover: #8ed3e5;
+        }
+
+        :root.exclusive-scrollbar.light-scrollbar {
+            --exclusive-scroll-track: #dce8ef;
+            --exclusive-scroll-thumb: #397d98;
+            --exclusive-scroll-thumb-hover: #245a70;
+        }
+
+        :root.exclusive-scrollbar {
+            --exclusive-scroll-track: #14251f;
+            --exclusive-scroll-thumb: #648c68;
+            --exclusive-scroll-thumb-hover: #c75b5b;
+        }
+
+        :root.exclusive-scrollbar.light-scrollbar {
+            --exclusive-scroll-track: #e7dec8;
+            --exclusive-scroll-thumb: #63815d;
+            --exclusive-scroll-thumb-hover: #a83e49;
+        }
+
+        @keyframes aka-winter-fall {
+            to {
+                transform: translateY(360px);
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+
+            :root body.editorial::before,
+            :root body.editorial::after {
+                animation: none;
+            }
+        }
+
+        :root body.editorial.reduce-motion::before,
+        :root body.editorial.reduce-motion::after {
+            animation: none;
+        }
+    </style>
+</head>
+
+<body class="editorial">
+    <a class="skip-to-library" href="#catalog">Skip to the story library</a>
+    <!-- THE EYE AWAKENS -->
+    <div id="eyeEvent" class="eye-event" aria-hidden="true">
+        <div class="eye-fog"></div>
+        <div id="eyePupil" class="eye-pupil"></div>
+    </div>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <a href="lite.html" class="site-mode-switch" title="Open the simpler Lite version (same reader data)">Full · Switch
+        to Lite →</a>
+
+    <!-- ============ COMMAND-K ============ -->
+    <div class="cmdk-overlay" id="cmdkOverlay" onclick="closeCmdk()"></div>
+    <div class="cmdk-panel" id="cmdkPanel" role="dialog" aria-modal="true" aria-label="Search">
+        <div class="cmdk-input-row">
+            <span aria-hidden="true">🔍</span>
+            <input id="cmdkInput" placeholder="Search novels, genres, moods…" oninput="cmdkRender()" autocomplete="off"
+                aria-label="Search">
+            <span class="kbd">Esc</span>
+        </div>
+        <div class="cmdk-results" id="cmdkResults"></div>
+    </div>
+
+    <!-- ============ SETTINGS ============ -->
+    <div class="settings-overlay" id="settingsOverlay" onclick="closeSettings()"></div>
+    <aside class="settings-panel" id="settingsPanel" role="dialog" aria-label="Settings">
+        <div class="sph-header">
+            <div class="sph-title">Settings</div>
+            <button class="icon-btn" onclick="closeSettings()" aria-label="Close settings">✕</button>
+        </div>
+        <div class="sph-body">
+            <section class="sph-section" id="readerProfileSettings" aria-labelledby="readerProfileHeading">
+                <h2 class="sph-section-title" id="readerProfileHeading">Reader profile</h2>
+                <div class="profile-photo-setting">
+                    <span class="profile-photo-label">Profile photo</span>
+                    <div class="profile-photo-actions">
+                        <button class="pill-btn" type="button"
+                            onclick="document.getElementById('readerProfilePhotoInput').click()">Choose photo</button>
+                        <button class="pill-btn profile-photo-remove" id="readerProfilePhotoRemove" type="button"
+                            onclick="removeReaderProfilePhoto()" hidden>Remove photo</button>
+                    </div>
+                    <input id="readerProfilePhotoInput" class="reader-profile-photo-input" type="file" accept="image/*"
+                        onchange="setReaderProfilePhoto(this)">
+                    <span class="sph-help">Use any image from your device. It stays in this browser.</span>
+                </div>
+                <label class="profile-field">Display name
+                    <input id="readerProfileNameInput" type="text" maxlength="32" autocomplete="nickname"
+                        placeholder="Your name">
+                </label>
+                <label class="profile-field">About you
+                    <textarea id="readerProfileBioInput" rows="3" maxlength="140"
+                        placeholder="What do you like to read?"></textarea>
+                </label>
+                <div class="profile-form-footer">
+                    <span class="sph-help">Saved only in this browser.</span>
+                    <button class="pill-btn" type="button" onclick="saveReaderProfile()">Save profile</button>
+                </div>
+            </section>
+            <section class="sph-section" aria-labelledby="settingsAppearanceTitle">
+                <h2 class="sph-section-title" id="settingsAppearanceTitle">Appearance</h2>
+                <div class="sph-row">
+                    <div class="sph-copy"><span class="sph-row-label">Light mode</span><span class="sph-help">Use a
+                            brighter reading surface.</span></div>
+                    <button class="toggle" id="lightToggle" onclick="toggleLight()" role="switch" aria-checked="false"
+                        aria-label="Toggle light mode"></button>
+                </div>
+                <div class="morphism-setting">
+                    <span class="sph-row-label">Surface style</span>
+                    <span class="sph-help">Choose the look of cards and panels.</span>
+                    <div class="morphism-options" role="group" aria-label="Surface style">
+                        <button class="morphism-option" type="button" data-morphism="neumorphism" aria-pressed="true"
+                            onclick="setMorphismStyle('neumorphism')">
+                            <span class="morphism-preview morphism-preview-neu" aria-hidden="true"></span>
+                            <span><strong>Neumorphism</strong><small>Soft raised surfaces</small></span>
+                        </button>
+                        <button class="morphism-option" type="button" data-morphism="glassmorphism" aria-pressed="false"
+                            onclick="setMorphismStyle('glassmorphism')">
+                            <span class="morphism-preview morphism-preview-glass" aria-hidden="true"></span>
+                            <span><strong>Glassmorphism</strong><small>Frosted translucent panels</small></span>
+                        </button>
+                        <button class="morphism-option" type="button" data-morphism="claymorphism" aria-pressed="false"
+                            onclick="setMorphismStyle('claymorphism')">
+                            <span class="morphism-preview morphism-preview-clay" aria-hidden="true"></span>
+                            <span><strong>Claymorphism</strong><small>Chunky soft 3D cards</small></span>
+                        </button>
+                    </div>
+                </div>
+                <div class="sph-row exclusive-scrollbar-setting">
+                    <div class="sph-copy">
+                        <span class="sph-row-label">Exclusive scrollbar</span>
+                        <span class="sph-help" id="exclusiveScrollbarProgress">Locked · finish every released story to
+                            unlock.</span>
+                    </div>
+                    <button class="toggle" id="exclusiveScrollbarToggle" type="button"
+                        onclick="toggleExclusiveScrollbar()" role="switch" aria-checked="false" aria-disabled="true"
+                        aria-label="Enable exclusive scrollbar" disabled></button>
+                </div>
+            </section>
+
+            <section class="sph-section" aria-labelledby="settingsExperienceTitle">
+                <h2 class="sph-section-title" id="settingsExperienceTitle">Experience</h2>
+                <div class="sph-row">
+                    <div class="sph-copy"><span class="sph-row-label">Featured story rotation</span><span
+                            class="sph-help">Automatically cycle the featured story.</span></div>
+                    <button class="toggle on" id="motionToggle" onclick="toggleMotionPref()" role="switch"
+                        aria-checked="true" aria-label="Toggle featured story rotation"></button>
+                </div>
+                <div class="sph-row">
+                    <div class="sph-copy"><span class="sph-row-label">Reduce motion</span><span class="sph-help">Disable
+                            non-essential animations and transitions.</span></div>
+                    <button class="toggle" id="reducedMotionToggle" onclick="toggleReducedMotion()" role="switch"
+                        aria-checked="false" aria-label="Toggle reduced motion"></button>
+                </div>
+                <div class="sph-row">
+                    <div class="sph-copy"><span class="sph-row-label">Auto-hide bottom nav for deskstop only</span><span
+                            class="sph-help">Hide the floating navigation when scrolling down.</span></div>
+                    <button class="toggle" id="autoHideNavToggle" onclick="toggleAutoHideNav()" role="switch"
+                        aria-checked="false" aria-label="Toggle auto-hide navigation"></button>
+                </div>
+            </section>
+
+            <section class="sph-section sph-data-section" aria-labelledby="settingsDataTitle">
+                <h2 class="sph-section-title" id="settingsDataTitle">Your data</h2>
+                <p class="sph-data-copy">Your reading progress and settings stay on this device and are not sent to a
+                    server.</p>
+                <div class="settings-backup">
+                    <h3 class="settings-backup-title">Reader data backup</h3>
+                    <p class="sph-data-copy">Download your progress, bookmarks, and preferences, or restore a backup
+                        from another browser.</p>
+                    <div class="backup-actions">
+                        <button type="button" class="pill-btn" onclick="exportReaderData()">Download backup ↓</button>
+                        <button type="button" class="pill-btn"
+                            onclick="document.getElementById('readerBackupFile').click()">Restore backup ↑</button>
+                        <input id="readerBackupFile" class="reader-backup-file" type="file"
+                            accept="application/json,.json" onchange="importReaderData(this)">
+                    </div>
+                    <p class="backup-note">Backup files stay on your device. Restoring replaces this browser’s saved
+                        reader data.</p>
+                </div>
+                <button class="pill-btn" id="clearDataBtn" onclick="confirmClearLocalData()">Clear local data</button>
+            </section>
+            <div class="sph-version">
+                Version 4.2 · Dec 2026
+            </div>
+        </div>
+    </aside>
+
+    <!-- ============ SPOTLIGHT ============ -->
+    <div class="spotlight-overlay" id="spotlightOverlay" onclick="closeSpotlight()"></div>
+    <aside class="spotlight-panel" id="spotlightPanel" role="dialog" aria-label="Novel details">
+        <div class="sp-cover" id="spCover">
+            <div id="spCoverBg" style="width:100%;height:100%;position:absolute;inset:0"></div>
+            <div class="sp-cover-grad"></div>
+            <button class="sp-close" onclick="closeSpotlight()" aria-label="Close">✕</button>
+        </div>
+        <div class="sp-body">
+            <div class="sp-status-row" id="spStatusRow"></div>
+            <div class="sp-title" id="spTitle"></div>
+            <div class="sp-byline" id="spByline"></div>
+            <p class="sp-desc" id="spDesc"></p>
+            <div class="side-label">Your progress</div>
+            <div class="challenge-bar" style="margin-bottom:6px">
+                <div class="challenge-fill" id="spFill"
+                    style="width:0%;background:linear-gradient(90deg,var(--rose),var(--gold))"></div>
+            </div>
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px">
+                <span class="cr-sub" id="spChRead"></span>
+            </div>
+            <div class="sp-chapters" id="spChapterList"></div>
+            <button class="sp-btn ghost" id="spOfflineBtn" type="button" data-order=""
+                onclick="toggleOfflineStory()">Save for offline reading</button>
+            <p class="cr-sub" id="spOfflineStatus" aria-live="polite">Save the chapters while online to read them later
+                without a connection.</p>
+
+            <div class="sp-actions">
+                <button class="sp-btn primary" id="spReadBtn" onclick="goToNovel()">Start Reading →</button>
+                <button class="sp-btn ghost" id="spBookmarkBtn" onclick="toggleBookmark()">🔖 Set as Currently.
+                    Reading</button>
+                <button class="sp-btn ghost" id="spQueueBtn" onclick="toggleReadingQueue()">＋ Add to read next</button>
+                <button class="sp-btn ghost" onclick="shareNovel()">↗ Share this story</button>
+            </div>
+        </div>
+    </aside>
+
+    <!-- ============ FOCUS READING MODE ============ -->
+    <div class="reader-mode-overlay" id="readerModeOverlay" onclick="closeReaderMode()"></div>
+    <article class="reader-mode-panel" id="readerModePanel" role="dialog" aria-modal="true"
+        aria-label="Focus reading mode">
+        <header class="reader-mode-header">
+            <div class="reader-mode-brand"><span class="reader-mode-mark">✦</span><span>Focus Reading</span></div>
+            <div class="reader-mode-header-actions">
+                <button class="reader-mode-icon" onclick="adjustReaderFont(-1)"
+                    aria-label="Decrease text size">A−</button>
+                <button class="reader-mode-icon" onclick="adjustReaderFont(1)"
+                    aria-label="Increase text size">A+</button>
+                <button class="reader-mode-icon" onclick="closeReaderMode()"
+                    aria-label="Close focus reading mode">✕</button>
+            </div>
+        </header>
+        <div class="reader-mode-scroll">
+            <div class="reader-mode-progress-wrap">
+                <div class="reader-mode-progress-label"><span id="readerModeProgressLabel">Chapter 1</span><span
+                        id="readerModeProgressPct">0%</span></div>
+                <div class="reader-mode-progress"><span id="readerModeProgressFill"></span></div>
+            </div>
+            <div class="reader-mode-copy">
+                <div class="eyebrow">Now reading</div>
+                <h1 id="readerModeTitle">A story waiting to open</h1>
+                <p class="reader-mode-byline" id="readerModeByline"></p>
+                <div class="reader-mode-rule"></div>
+                <p class="reader-mode-intro" id="readerModeIntro"></p>
+                <blockquote id="readerModeQuote">Every chapter is a small room. Take your time here.</blockquote>
+                <p id="readerModeBody">This is your focused reading space: keep the dashboard behind you, follow your
+                    progress, and open a full chapter when you are ready. Your progress updates as you read.</p>
+                <div class="reader-mode-chapter-card">
+                    <div><span class="side-label">Your place in the story</span><strong
+                            id="readerModeChapterText">Chapter 1</strong></div>
+                    <div class="reader-mode-stepper"><button onclick="adjustReaderChapter(-1)"
+                            aria-label="Previous chapter">−</button><button onclick="adjustReaderChapter(1)"
+                            aria-label="Next chapter">+</button></div>
+                </div>
+            </div>
+        </div>
+        <footer class="reader-mode-footer">
+            <button class="sp-btn ghost" id="readerModeBookmarkBtn" onclick="readerModeBookmark()">🔖 Set as Currently
+                Reading</button>
+            <button class="sp-btn primary" id="readerModeOpenBtn" onclick="readerModeOpenStory()">Open full chapter
+                →</button>
+        </footer>
+    </article>
+
+    <!-- ============ NAV ============ -->
+    <nav class="site-nav" aria-label="Primary navigation">
+        <div class="nav-brand">
+            <div class="nav-brand-mark" aria-hidden="true">A</div><span>Novels by <em>AKA</em></span>
+        </div>
+        <div class="nav-links">
+            <a class="nav-link" href="#catalog">Discover</a>
+            <a class="nav-link" href="#reader-shelf">My reading</a>
+        </div>
+        <div class="nav-actions">
+            <button class="search-trigger" onclick="openCmdk()" aria-label="Open search"><span>🔍</span><span
+                    class="nav-search-label">Search</span></button>
+            <button class="search-trigger milestones-trigger" id="milestonesButton" type="button"
+                onclick="openAchievementsPanel()" aria-controls="achievementsPanel" aria-haspopup="dialog"
+                aria-expanded="false" aria-label="Open your reading milestones" title="Your reading milestones"><span
+                    aria-hidden="true">✦</span><span class="nav-search-label">Milestones</span></button>
+            <button class="icon-btn nav-settings-btn" onclick="openSettings()" aria-label="Open settings"
+                title="Settings">⚙</button>
+        </div>
+    </nav>
+
+    <!-- ============ HERO ============ -->
+    <main id="mainContent">
+        <section class="hero" id="hero">
+            <div class="aurora-wrap">
+                <div class="aurora-layer on" id="auroraLayer1"></div>
+                <div class="aurora-layer" id="auroraLayer2"></div>
+            </div>
+            <div class="hero-bento">
+                <div class="hero-feature" id="heroFeature">
+                    <div class="hero-feature-bg"><img id="heroFeatureImg" src="" alt="" decoding="async"
+                            fetchpriority="high"></div>
+                    <div class="hero-feature-content">
+                        <div id="heroFeatureText">
+                            <span class="trend-badge">DISCOVER · AKA ORIGINAL FICTION</span>
+                            <h1 class="hero-feature-title">Stories for<br>your <em>next chapter</em></h1>
+                            <p class="hero-feature-desc">Find a new world to get lost in, return to a favorite, or pick
+                                up right where you left off.</p>
+                            <div class="hero-meta-row">
+                                <span>Romance</span><span>Drama</span><span>Mystery</span>
+                            </div>
+                        </div>
+                        <div class="hero-cta-row">
+                            <button class="cta cta-primary" id="heroStartBtn">Start Reading →</button>
+                            <button class="cta cta-ghost" onclick="scrollToId('catalog')">Explore all stories</button>
+                        </div>
+                        <div class="hero-trend-dots" id="heroTrendDots"></div>
+                    </div>
+                </div>
+                <div class="hero-side">
+                    <div class="hero-card glass" id="crCard">
+                        <div class="hero-card-label"><span class="pulse-dot"></span>Continue Reading</div>
+                        <div class="streak-chip" id="readerStreakChip">🔥 0-day streak</div>
+                        <div id="crBody">
+                            <div class="cr-empty">You haven't started a story yet. Pick one from The Shelf and it'll
+                                show up
+                                here, like
+                                a bookmark that remembers you.</div>
+                        </div>
+                    </div>
+                    <details class="hero-card glass hero-profile-card">
+                        <summary class="hero-profile-trigger">
+                            <div class="author-avatar" id="readerLevelBadge">1</div>
+                            <div class="hero-profile-heading">
+                                <span class="hero-card-label">YOUR READING PROFILE</span>
+                                <strong class="author-name" id="readerRankName">Novice Reader</strong>
+                                <span class="author-level" id="readerLevelSub">Level 1</span>
+                            </div>
+                            <span class="hero-profile-chevron" aria-hidden="true"></span>
+                        </summary>
+                        <div class="hero-profile-details">
+                            <div class="xp-bar">
+                                <div class="xp-fill" id="readerXpFill" style="width:0%"></div>
+                            </div>
+                            <div class="xp-label" id="readerXpLabel">0 / 100 XP to Level 2</div>
+                            <div class="reader-profile-summary">
+                                <div class="reader-profile-avatar" id="readerProfileAvatar" aria-hidden="true">R</div>
+                                <div class="reader-profile-copy">
+                                    <strong id="readerProfileNameDisplay">Reader</strong>
+                                    <span class="reader-profile-rank" id="readerProfileRank">Novice Reader · Rank
+                                        I</span>
+                                    <span class="reader-profile-rank-theme" id="readerProfileRankTheme">Just entered the
+                                        world of stories</span>
+                                    <span id="readerProfileBioDisplay">Make this reading space yours.</span>
+                                </div>
+                                <button class="profile-edit-btn" type="button" onclick="openSettings('profile')">Edit
+                                    profile</button>
+                            </div>
+                            <details class="reader-special-ranks">
+                                <summary><span>Special titles</span><span id="readerSpecialRankCount">0 / 9</span>
+                                </summary>
+                                <div class="reader-special-rank-list" id="readerSpecialRankList"></div>
+                            </details>
+                        </div>
+                    </details>
+                    <article class="hero-card glass hero-heatmap-card" id="readingHeatmap"
+                        aria-labelledby="heatmapTitle">
+                        <div class="hero-card-label">YOUR READING ACTIVITY</div>
+                        <h2 class="hero-heatmap-title" id="heatmapTitle">Reading heatmap</h2>
+                        <div class="hm-streak-note" id="heatmapStreakNote">No active streak · best 0 days</div>
+                        <div class="heatmap-grid" id="heatmapGrid"></div>
+                        <div class="hm-legend">Less <span class="hm-cell"></span><span class="hm-cell"
+                                style="background:rgba(var(--accent-rgb),.3)"></span><span class="hm-cell"
+                                style="background:rgba(var(--accent-rgb),.6)"></span><span class="hm-cell"
+                                style="background:var(--rose)"></span> More</div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <section class="section announcements-section" id="announcements">
+            <div class="wrap">
+                <div class="section-head">
+                    <div><span class="eyebrow">From the author</span>
+                        <h2 class="section-title">Announcements</h2>
+                        <p class="section-sub">News and updates from AKA.</p>
+                    </div>
+                </div>
+                <div class="announcements-list">
+                    <aside class="christmas-event" aria-label="Christmas reading event, December 6 to 26">
+                        <div class="christmas-event-mark" aria-hidden="true">✦</div>
+                        <div class="case-closed-copy">
+                            <span class="case-closed-kicker">CHRISTMAS READING EVENT · DEC 6–26</span>
+                            <strong>18 Days of Christmas Reading</strong>
+                            <p>Choose a story and read a little each day. Start with one chapter and make the season
+                                your own.</p>
+                        </div>
+                        <a class="case-closed-action" href="#catalog">Choose a story <span
+                                aria-hidden="true">→</span></a>
+                    </aside>
+                    <aside class="case-closed-banner" aria-label="Nao's side story announcement">
+                        <div class="case-closed-mark" aria-hidden="true">✦</div>
+                        <div class="case-closed-copy">
+                            <span class="case-closed-kicker">ANNOUNCEMENT</span>
+                            <strong>Nao’s side story is confirmed.</strong>
+                            <p>Her story will continue in a new side story.</p>
+                        </div>
+                        <a class="case-closed-action" href="./tptfwas/tptfwasv4.html">Explore the series <span
+                                aria-hidden="true">→</span></a>
+                    </aside>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============ THE SHELF ============ -->
+        <section class="section" id="catalog" aria-labelledby="catalogTitle">
+            <div class="wrap">
+                <div class="section-head shelf-section-head">
+                    <div>
+                        <span class="eyebrow">A library made for wandering</span>
+                        <h2 class="section-title" id="catalogTitle">Find your next <em>favorite</em></h2>
+                        <p class="section-sub" id="shelfCount">Choose a story and settle in.</p>
+                    </div>
+                    <div class="shelf-heading-actions">
+                        <span class="catalog-filter-summary" id="catalogFilterSummary">Showing everything</span>
+                        <button class="pill-btn" id="clearShelfBtn" onclick="clearShelfFilters()">Reset filters</button>
+                    </div>
+                </div>
+                <div class="shelf-wrap">
+                    <div class="shelf-tools glass">
+                        <span class="side-label">REFINE YOUR FIND</span>
+                        <label class="shelf-search-label" for="shelfSearch">Search stories</label>
+                        <input class="shelf-search" id="shelfSearch" type="search"
+                            placeholder="Title, genre, or keyword…" autocomplete="off">
+                        <div class="filter-section-label">Genre</div>
+                        <div class="filter-pills" id="genrePills" role="group" aria-label="Filter stories by genre">
+                            <button type="button" class="pill-btn active" data-genre="all"
+                                aria-pressed="true">All</button>
+                            <button type="button" class="pill-btn" data-genre="romance"
+                                aria-pressed="false">Romance</button>
+                            <button type="button" class="pill-btn" data-genre="drama"
+                                aria-pressed="false">Drama</button>
+                            <button type="button" class="pill-btn" data-genre="slice"
+                                aria-pressed="false">Slice</button>
+                            <button type="button" class="pill-btn" data-genre="sad" aria-pressed="false">Sad</button>
+                            <button type="button" class="pill-btn" data-genre="mystery"
+                                aria-pressed="false">Mystery</button>
+                            <button type="button" class="pill-btn" data-genre="action"
+                                aria-pressed="false">Action</button>
+                        </div>
+                        <div class="filter-section-label filter-section-label-status">Status</div>
+                        <div class="filter-pills" id="statusPills" role="group" aria-label="Filter stories by status">
+                            <button type="button" class="pill-btn active" data-status="all" aria-pressed="true">All
+                                status</button>
+                            <button type="button" class="pill-btn" data-status="ongoing"
+                                aria-pressed="false">Ongoing</button>
+                            <button type="button" class="pill-btn" data-status="completed"
+                                aria-pressed="false">Completed</button>
+                            <button type="button" class="pill-btn" data-status="unread"
+                                aria-pressed="false">Unread</button>
+                        </div>
+                    </div>
+                    <div id="catalogGrid" class="catalog-grid bookshelf">
+                        <div class="skeleton-grid cols-3" aria-hidden="true" id="catalogSkeleton">
+                            <article class="skeleton skeleton-card">
+                                <div class="skeleton-image skeleton"></div>
+                                <div class="skeleton-body">
+                                    <div class="skeleton skeleton-text"></div>
+                                    <div class="skeleton skeleton-title"></div>
+                                    <div class="skeleton skeleton-text"></div>
+                                    <div class="skeleton skeleton-text"></div>
+                                    <div class="skeleton skeleton-bar"></div>
+                                </div>
+                            </article>
+                            <article class="skeleton skeleton-card">
+                                <div class="skeleton-image skeleton"></div>
+                                <div class="skeleton-body">
+                                    <div class="skeleton skeleton-text"></div>
+                                    <div class="skeleton skeleton-title"></div>
+                                    <div class="skeleton skeleton-text"></div>
+                                    <div class="skeleton skeleton-text"></div>
+                                    <div class="skeleton skeleton-bar"></div>
+                                </div>
+                            </article>
+                            <article class="skeleton skeleton-card">
+                                <div class="skeleton-image skeleton"></div>
+                                <div class="skeleton-body">
+                                    <div class="skeleton skeleton-text"></div>
+                                    <div class="skeleton skeleton-title"></div>
+                                    <div class="skeleton skeleton-text"></div>
+                                    <div class="skeleton skeleton-text"></div>
+                                    <div class="skeleton skeleton-bar"></div>
+                                </div>
+                            </article>
+                            <article class="skeleton skeleton-card">
+                                <div class="skeleton-image skeleton"></div>
+                                <div class="skeleton-body">
+                                    <div class="skeleton skeleton-text"></div>
+                                    <div class="skeleton skeleton-title"></div>
+                                    <div class="skeleton skeleton-text"></div>
+                                    <div class="skeleton skeleton-text"></div>
+                                    <div class="skeleton skeleton-bar"></div>
+                                </div>
+                            </article>
+                            <article class="skeleton skeleton-card">
+                                <div class="skeleton-image skeleton"></div>
+                                <div class="skeleton-body">
+                                    <div class="skeleton skeleton-text"></div>
+                                    <div class="skeleton skeleton-title"></div>
+                                    <div class="skeleton skeleton-text"></div>
+                                    <div class="skeleton skeleton-text"></div>
+                                    <div class="skeleton skeleton-bar"></div>
+                                </div>
+                            </article>
+                            <article class="skeleton skeleton-card">
+                                <div class="skeleton-image skeleton"></div>
+                                <div class="skeleton-body">
+                                    <div class="skeleton skeleton-text"></div>
+                                    <div class="skeleton skeleton-title"></div>
+                                    <div class="skeleton skeleton-text"></div>
+                                    <div class="skeleton skeleton-text"></div>
+                                    <div class="skeleton skeleton-bar"></div>
+                                </div>
+                            </article>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============ STATS STRIP ============ -->
+        <section class="section">
+            <div class="wrap">
+                <div class="section-head">
+                    <div>
+                        <h2 class="section-title">The Library at a <em>Glance</em></h2>
+                        <p class="section-sub">Everything AKA has written, in numbers.</p>
+                    </div>
+                    <span class="library-note">A growing library</span>
+                </div>
+                <div class="stats-grid" id="statsGrid">
+                    <div class="skeleton-grid cols-6" aria-hidden="true" id="statsSkeleton">
+                        <div class="skeleton skeleton-card stat-tile">
+                            <div class="skeleton skeleton-stat"></div>
+                            <div class="skeleton skeleton-stat-label"></div>
+                        </div>
+                        <div class="skeleton skeleton-card stat-tile">
+                            <div class="skeleton skeleton-stat"></div>
+                            <div class="skeleton skeleton-stat-label"></div>
+                        </div>
+                        <div class="skeleton skeleton-card stat-tile">
+                            <div class="skeleton skeleton-stat"></div>
+                            <div class="skeleton skeleton-stat-label"></div>
+                        </div>
+                        <div class="skeleton skeleton-card stat-tile">
+                            <div class="skeleton skeleton-stat"></div>
+                            <div class="skeleton skeleton-stat-label"></div>
+                        </div>
+                        <div class="skeleton skeleton-card stat-tile">
+                            <div class="skeleton skeleton-stat"></div>
+                            <div class="skeleton skeleton-stat-label"></div>
+                        </div>
+                        <div class="skeleton skeleton-card stat-tile">
+                            <div class="skeleton skeleton-stat"></div>
+                            <div class="skeleton skeleton-stat-label"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- =========================
+     ECLIPSE EVENT
+========================= -->
+
+        <div id="eclipseEvent" class="eclipse-event" aria-hidden="true">
+            <div class="eclipse-backdrop"></div>
+            <div class="eclipse-moon">
+                <div class="eclipse-ring"></div>
+            </div>
+            <div class="eclipse-particles"></div>
+
+            <div class="eclipse-quote">
+                <span>Every story casts a shadow.</span>
+            </div>
+        </div>
+
+
+
+
+
+        <section class="section story-discovery-section" id="story-compare" aria-labelledby="storyDiscoveryTitle">
+            <div class="wrap">
+                <div class="section-head">
+                    <div>
+                        <span class="eyebrow">Explore the library</span>
+                        <h2 class="section-title" id="storyDiscoveryTitle">Find a story that <em>fits</em></h2>
+                        <p class="section-sub">Browse by mood or compare two stories side by side.</p>
+                    </div>
+                </div>
+                <div class="story-compare-panel glass">
+                    <h3 class="story-compare-heading">Compare two stories</h3>
+                    <p class="story-compare-description">See genre, status, chapters, ratings, and readership side by
+                        side.</p>
+                    <div class="story-compare-controls">
+                        <label for="storyCompareFirst">First story<select id="storyCompareFirst"></select></label>
+                        <span class="story-compare-vs" aria-hidden="true">vs</span>
+                        <label for="storyCompareSecond">Second story<select id="storyCompareSecond"></select></label>
+                        <button class="cta cta-primary" type="button" onclick="compareStories()">Compare
+                            stories</button>
+                    </div>
+                    <div class="story-compare-result" id="storyCompareResult" aria-live="polite">
+                        Choose any two stories to see how they differ. Your choices are kept only while this page is
+                        open.
+                    </div>
+                </div>
+                <!-- ============ MOOD PICKER ============ -->
+                <div class="story-match glass" id="storyMatch">
+                    <div class="story-match-intro"><span class="story-match-kicker">BROWSE BY MOOD · PERSONAL
+                            PICKER</span>
+                        <h3>Find your next <em>read</em></h3>
+                        <p>Tell us your mood and reading window. We’ll find a story that fits.</p>
+                    </div>
+                    <div class="story-match-controls">
+                        <label>Mood<select id="storyMatchMood">
+                                <option value="any">Surprise me</option>
+                                <option value="romance">Heartwarming</option>
+                                <option value="sad">Emotional</option>
+                                <option value="mystery">Mystery &amp; suspense</option>
+                                <option value="slice">Quiet &amp; cozy</option>
+                            </select></label>
+                        <label>Time<select id="storyMatchTime">
+                                <option value="15">About 15 minutes</option>
+                                <option value="30">About 30 minutes</option>
+                                <option value="60">About an hour</option>
+                                <option value="0">Any amount</option>
+                            </select></label>
+                        <button type="button" class="cta cta-primary" onclick="runStoryMatch()">Find my story ✦</button>
+                    </div>
+                    <div class="story-match-result" id="storyMatchResult" aria-live="polite">Your pick will appear here.
+                        Reading time is estimated at about 7 minutes per chapter.</div>
+                    <div class="for-you-beta" aria-labelledby="forYouTitle">
+                        <div class="for-you-heading">
+                            <div><span class="story-match-kicker">✦ YOUR PERSONALIZED SHELF</span>
+                                <h4 id="forYouTitle">For you </h4>
+                                <p>Three picks shaped by your reading progress, favorites, and genres. Your data stays
+                                    in
+                                    this browser.</p>
+                            </div>
+                            <button class="pill-btn" type="button" onclick="renderForYouPicks()">Refresh picks
+                                ↻</button>
+                        </div>
+                        <div class="for-you-grid" id="forYouGrid" aria-live="polite">
+                            <div class="skeleton-grid cols-3" aria-hidden="true" id="forYouSkeleton">
+                                <article class="skeleton skeleton-card">
+                                    <div class="skeleton-body"
+                                        style="display:flex; gap:10px; align-items:flex-start; padding:12px;">
+                                        <div class="skeleton skeleton-avatar"
+                                            style="width:48px; height:66px; border-radius:7px;"></div>
+                                        <div style="flex:1; min-width:0;">
+                                            <div class="skeleton skeleton-chip" style="width:30px;"></div>
+                                            <div class="skeleton skeleton-title" style="width:90%;"></div>
+                                            <div class="skeleton skeleton-text"></div>
+                                            <div class="skeleton skeleton-btn" style="width:100px; height:32px;"></div>
+                                        </div>
+                                    </div>
+                                </article>
+                                <article class="skeleton skeleton-card">
+                                    <div class="skeleton-body"
+                                        style="display:flex; gap:10px; align-items:flex-start; padding:12px;">
+                                        <div class="skeleton skeleton-avatar"
+                                            style="width:48px; height:66px; border-radius:7px;"></div>
+                                        <div style="flex:1; min-width:0;">
+                                            <div class="skeleton skeleton-chip" style="width:30px;"></div>
+                                            <div class="skeleton skeleton-title" style="width:90%;"></div>
+                                            <div class="skeleton skeleton-text"></div>
+                                            <div class="skeleton skeleton-btn" style="width:100px; height:32px;"></div>
+                                        </div>
+                                    </div>
+                                </article>
+                                <article class="skeleton skeleton-card">
+                                    <div class="skeleton-body"
+                                        style="display:flex; gap:10px; align-items:flex-start; padding:12px;">
+                                        <div class="skeleton skeleton-avatar"
+                                            style="width:48px; height:66px; border-radius:7px;"></div>
+                                        <div style="flex:1; min-width:0;">
+                                            <div class="skeleton skeleton-chip" style="width:30px;"></div>
+                                            <div class="skeleton skeleton-title" style="width:90%;"></div>
+                                            <div class="skeleton skeleton-text"></div>
+                                            <div class="skeleton skeleton-btn" style="width:100px; height:32px;"></div>
+                                        </div>
+                                    </div>
+                                </article>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============ STORY WORLDS ============ -->
+        <section class="section story-worlds-section" id="story-worlds" aria-labelledby="storyWorldsTitle">
+            <div class="wrap">
+                <div class="section-head">
+                    <div><span class="eyebrow">Connected stories</span>
+                        <h2 class="section-title" id="storyWorldsTitle">Story <em>worlds</em></h2>
+                        <p class="section-sub">Follow each series in order, find companion stories, and keep track
+                            across volumes.</p>
+                    </div>
+                    <button class="pill-btn section-content-toggle" id="storyWorldsToggle" type="button"
+                        onclick="toggleSectionContent('storyWorldGrid', 'storyWorldsToggle', 'storyWorldsCollapsed', 'connected stories')"
+                        aria-expanded="true" aria-controls="storyWorldGrid">Minimize connected stories <span
+                            class="section-toggle-chevron" aria-hidden="true"></span></button>
+                </div>
+                <div class="story-world-grid" id="storyWorldGrid">
+                    <div class="skeleton-grid cols-4" aria-hidden="true" id="storyWorldSkeleton">
+                        <article class="skeleton skeleton-card">
+                            <div class="skeleton-body">
+                                <div class="skeleton skeleton-chip"></div>
+                                <div class="skeleton skeleton-title" style="width: 70%;"></div>
+                                <div class="skeleton skeleton-text"></div>
+                                <div class="skeleton skeleton-bar"></div>
+                                <div class="skeleton skeleton-text"></div>
+                                <div class="skeleton skeleton-btn"></div>
+                            </div>
+                        </article>
+                        <article class="skeleton skeleton-card">
+                            <div class="skeleton-body">
+                                <div class="skeleton skeleton-chip"></div>
+                                <div class="skeleton skeleton-title" style="width: 70%;"></div>
+                                <div class="skeleton skeleton-text"></div>
+                                <div class="skeleton skeleton-bar"></div>
+                                <div class="skeleton skeleton-text"></div>
+                                <div class="skeleton skeleton-btn"></div>
+                            </div>
+                        </article>
+                        <article class="skeleton skeleton-card">
+                            <div class="skeleton-body">
+                                <div class="skeleton skeleton-chip"></div>
+                                <div class="skeleton skeleton-title" style="width: 70%;"></div>
+                                <div class="skeleton skeleton-text"></div>
+                                <div class="skeleton skeleton-bar"></div>
+                                <div class="skeleton skeleton-text"></div>
+                                <div class="skeleton skeleton-btn"></div>
+                            </div>
+                        </article>
+                        <article class="skeleton skeleton-card">
+                            <div class="skeleton-body">
+                                <div class="skeleton skeleton-chip"></div>
+                                <div class="skeleton skeleton-title" style="width: 70%;"></div>
+                                <div class="skeleton skeleton-text"></div>
+                                <div class="skeleton skeleton-bar"></div>
+                                <div class="skeleton skeleton-text"></div>
+                                <div class="skeleton skeleton-btn"></div>
+                            </div>
+                        </article>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============ PERSONAL SHELF ============ -->
+        <section class="section personal-shelf-section" id="reader-shelf">
+            <div class="wrap">
+                <div class="section-head">
+                    <div>
+                        <span class="eyebrow">Your reader layer</span>
+                        <h2 class="section-title">Your reading <em>corner</em></h2>
+                        <p class="section-sub">Pick up where you left off, revisit favorites, and find completed reads.
+                        </p>
+                    </div>
+                </div>
+                <div class="personal-shelf-grid">
+                    <article class="glass personal-shelf-card personal-current-card" id="personalCurrentCard">
+                        <div class="skeleton skeleton-card" aria-hidden="true">
+                            <div class="skeleton-body">
+                                <div class="skeleton skeleton-chip"></div>
+                                <div class="skeleton skeleton-text" style="width: 60%;"></div>
+                                <div class="skeleton skeleton-bar"></div>
+                                <div class="skeleton skeleton-btn" style="width: 100px;"></div>
+                            </div>
+                        </div>
+                    </article>
+                    <article class="glass personal-shelf-card" id="personalFavoritesCard">
+                        <div class="skeleton skeleton-card" aria-hidden="true">
+                            <div class="skeleton-body">
+                                <div class="skeleton skeleton-chip"></div>
+                                <div class="skeleton skeleton-text" style="width: 60%;"></div>
+                                <div class="skeleton skeleton-bar"></div>
+                                <div class="skeleton skeleton-btn" style="width: 100px;"></div>
+                            </div>
+                        </div>
+                    </article>
+                    <article class="glass personal-shelf-card" id="personalFinishedCard">
+                        <div class="skeleton skeleton-card" aria-hidden="true">
+                            <div class="skeleton-body">
+                                <div class="skeleton skeleton-chip"></div>
+                                <div class="skeleton skeleton-text" style="width: 60%;"></div>
+                                <div class="skeleton skeleton-bar"></div>
+                                <div class="skeleton skeleton-btn" style="width: 100px;"></div>
+                            </div>
+                        </div>
+                    </article>
+                    <article class="glass personal-shelf-card" id="personalQueueCard"
+                        aria-label="Next in your reading queue">
+                        <div class="personal-empty"><span class="personal-empty-icon">✦</span><strong>Your read next
+                                list is empty</strong><span>Add a story from its details to plan what you’ll read
+                                next.</span></div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============ READER TOOLS ============ -->
+        <section class="section reader-tools-section" aria-label="Reader tools">
+            <div class="wrap reader-tools-grid">
+                <article class="reader-tool-card history-card">
+                    <span class="reader-tool-kicker">Your recent pages</span>
+                    <h2 class="reader-tool-title">Reading <em>history</em></h2>
+                    <p class="reader-tool-copy">A quick look at the chapters you’ve logged recently.</p>
+                    <div class="reading-history-list" id="readingHistoryList" aria-live="polite"></div>
+                </article>
+                <article class="reader-tool-card calendar-tool-card" id="releaseCalendar"
+                    aria-labelledby="releaseCalendarTitle">
+                    <span class="reader-tool-kicker">Stay in the loop</span>
+                    <h2 class="reader-tool-title" id="releaseCalendarTitle">Release <em>calendar</em></h2>
+                    <p class="reader-tool-copy">Set a reminder and it will appear when you return on or after release
+                        day.</p>
+                    <div class="glass release-calendar-card">
+                        <div id="calendarList"></div>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ============ READER ACHIEVEMENTS ============ -->
+    <div class="achievements-overlay" id="achievementsOverlay" aria-hidden="true" onclick="closeAchievementsPanel()">
+    </div>
+    <aside class="achievements-panel" id="achievementsPanel" role="dialog" aria-modal="true"
+        aria-labelledby="achievementsTitle" aria-hidden="true" tabindex="-1" inert>
+        <div class="achievements-panel-header"><span>MILESTONE COLLECTION</span>
+            <button class="icon-btn" type="button" onclick="closeAchievementsPanel()"
+                aria-label="Close reading milestones">✕</button>
+        </div>
+        <section class="section achievements-gallery-section" id="achievements" aria-labelledby="achievementsTitle">
+            <div class="wrap">
+                <div class="achievements-gallery-head">
+                    <div class="achievements-heading-copy">
+                        <span class="eyebrow">A collection of little victories</span>
+                        <h2 class="section-title" id="achievementsTitle">Your reading <em>milestones</em></h2>
+                        <p class="section-sub">Twenty-three ways your time with stories adds up.</p>
+                    </div>
+                    <div class="achievement-header-actions">
+                        <div class="achievement-total-card" aria-live="polite">
+                            <span class="achievement-total-icon" aria-hidden="true">✦</span>
+                            <span><strong id="achievementCount">0 <i>/ 25</i></strong><small>milestones
+                                    earned</small></span>
+                        </div>
+                    </div>
+                </div>
+                <div id="achievementContent">
+                    <div class="achievement-collection-bar">
+                        <div class="achievement-progress-copy"><span id="achievementProgressLabel">Your collection is
+                                just beginning</span><span id="achievementProgressPercent">0%</span></div>
+                        <div class="achievement-progress-track" role="progressbar" id="achievementProgressBar"
+                            aria-label="Achievement collection progress" aria-valuemin="0" aria-valuemax="25"
+                            aria-valuenow="0"><span id="achievementProgressFill"></span></div>
+                        <div class="achievement-filter-row" role="group" aria-label="Filter milestones">
+                            <button class="achievement-filter active" type="button" data-achievement-filter="all"
+                                aria-pressed="true">All <span id="achievementAllCount">25</span></button>
+                            <button class="achievement-filter" type="button" data-achievement-filter="earned"
+                                aria-pressed="false">Earned <span id="achievementEarnedCount">0</span></button>
+                            <button class="achievement-filter" type="button" data-achievement-filter="locked"
+                                aria-pressed="false">Still ahead <span id="achievementLockedCount">25</span></button>
+                        </div>
+                    </div>
+                    <div class="achievement-grid" id="achievementGrid" aria-live="polite">
+                        <div class="skeleton-grid cols-4" aria-hidden="true" id="achievementSkeleton">
+                            <article class="skeleton skeleton-card">
+                                <div class="skeleton-body">
+                                    <div class="skeleton skeleton-title"></div>
+                                    <div class="skeleton skeleton-text"></div>
+                                    <div class="skeleton skeleton-text"></div>
+                                    <div class="skeleton skeleton-bar"></div>
+                                    <div class="skeleton skeleton-text" style="width: 40%;"></div>
+                                </div>
+                            </article>
+                            <article class="skeleton skeleton-card">
+                                <div class="skeleton-body">
+                                    <div class="skeleton skeleton-title"></div>
+                                    <div class="skeleton skeleton-text"></div>
+                                    <div class="skeleton skeleton-text"></div>
+                                    <div class="skeleton skeleton-bar"></div>
+                                    <div class="skeleton skeleton-text" style="width: 40%;"></div>
+                                </div>
+                            </article>
+                            <article class="skeleton skeleton-card">
+                                <div class="skeleton-body">
+                                    <div class="skeleton skeleton-title"></div>
+                                    <div class="skeleton skeleton-text"></div>
+                                    <div class="skeleton skeleton-text"></div>
+                                    <div class="skeleton skeleton-bar"></div>
+                                    <div class="skeleton skeleton-text" style="width: 40%;"></div>
+                                </div>
+                            </article>
+                            <article class="skeleton skeleton-card">
+                                <div class="skeleton-body">
+                                    <div class="skeleton skeleton-title"></div>
+                                    <div class="skeleton skeleton-text"></div>
+                                    <div class="skeleton skeleton-text"></div>
+                                    <div class="skeleton skeleton-bar"></div>
+                                    <div class="skeleton skeleton-text" style="width: 40%;"></div>
+                                </div>
+                            </article>
+                            <article class="skeleton skeleton-card">
+                                <div class="skeleton-body">
+                                    <div class="skeleton skeleton-title"></div>
+                                    <div class="skeleton skeleton-text"></div>
+                                    <div class="skeleton skeleton-text"></div>
+                                    <div class="skeleton skeleton-bar"></div>
+                                    <div class="skeleton skeleton-text" style="width: 40%;"></div>
+                                </div>
+                            </article>
+                            <article class="skeleton skeleton-card">
+                                <div class="skeleton-body">
+                                    <div class="skeleton skeleton-title"></div>
+                                    <div class="skeleton skeleton-text"></div>
+                                    <div class="skeleton skeleton-text"></div>
+                                    <div class="skeleton skeleton-bar"></div>
+                                    <div class="skeleton skeleton-text" style="width: 40%;"></div>
+                                </div>
+                            </article>
+                            <article class="skeleton skeleton-card">
+                                <div class="skeleton-body">
+                                    <div class="skeleton skeleton-title"></div>
+                                    <div class="skeleton skeleton-text"></div>
+                                    <div class="skeleton skeleton-text"></div>
+                                    <div class="skeleton skeleton-bar"></div>
+                                    <div class="skeleton skeleton-text" style="width: 40%;"></div>
+                                </div>
+                            </article>
+                            <article class="skeleton skeleton-card">
+                                <div class="skeleton-body">
+                                    <div class="skeleton skeleton-title"></div>
+                                    <div class="skeleton skeleton-text"></div>
+                                    <div class="skeleton skeleton-text"></div>
+                                    <div class="skeleton skeleton-bar"></div>
+                                    <div class="skeleton skeleton-text" style="width: 40%;"></div>
+                                </div>
+                            </article>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </aside>
+
+    <!-- ============ FOOTER ============ -->
+    <footer class="section">
+        <div class="wrap">
+            <div class="glass footer-panel">
+                <div class="footer-grid">
+                    <div>
+                        <div class="nav-brand" style="margin-bottom:10px">Novels by <em>AKA</em></div>
+                        <p style="font-size:12.5px;color:var(--ink-soft);line-height:1.7;max-width:340px">Original
+                            fiction by AKA, in a calmer reading room. Your progress stays saved in this browser.
+                            <button class="pill-btn" style="margin-top:14px" onclick="toggleLight()">🌗 Switch
+                                appearance</button>
+                    </div>
+                    <div>
+                        <div class="footer-col-title">Explore</div>
+                        <div class="footer-links">
+                            <a href="#catalog">The Shelf</a><a href="#story-worlds">Story worlds</a><a
+                                href="#catalog">Browse the shelf</a><a href="#story-compare">Compare stories</a><a
+                                href="#announcements">Announcements</a><a href="#achievements"
+                                onclick="event.preventDefault(); openAchievementsPanel()">Milestones</a><a
+                                href="#readingHeatmap">Reading activity</a>
+                        </div>
+                    </div>
+                </div>
+                <p class="footer-privacy-note">Privacy note: Reading progress, profile details, and settings are stored
+                    in this browser and aren’t sent to AKA. Backups are created only when you choose to export them.</p>
+                <div class="footer-bottom">
+                    <span>Filed &amp; maintained by AKA · Version 4.2 · Dec 2026</span>
+                    <span>Please don't repost or reupload Stories. Sharing links is always
+                        appreciated.</span>
+                </div>
+            </div>
+        </div>
+    </footer>
+    <!-- Floating primary navigation -->
+    <nav class="browser-dock" aria-label="Main navigation">
+        <div class="browser-dock-inner">
+            <span class="dock-divider" aria-hidden="true"></span>
+            <a href="#hero" class="browser-tab active" data-label="Home" aria-label="Home" aria-current="location">
+                <span class="browser-tab-icon" aria-hidden="true"><svg viewBox="0 0 24 24">
+                        <path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z" />
+                    </svg></span><span class="browser-tab-text">Home</span>
+            </a>
+            <a href="#catalog" class="browser-tab" data-label="The Shelf" aria-label="The Shelf">
+                <span class="browser-tab-icon" aria-hidden="true"><svg viewBox="0 0 24 24">
+                        <path
+                            d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v17H6.5A2.5 2.5 0 0 1 4 17.5zM4 6h13M8 8.5h8M8 12h8M8 15.5h6" />
+                    </svg></span><span class="browser-tab-text">Shelf</span>
+            </a>
+            <a href="#story-worlds" class="browser-tab" data-label="Worlds" aria-label="Story worlds">
+                <span class="browser-tab-icon" aria-hidden="true"><svg viewBox="0 0 24 24">
+                        <circle cx="6.5" cy="7" r="2.5" />
+                        <circle cx="17.5" cy="7" r="2.5" />
+                        <circle cx="12" cy="17" r="2.5" />
+                        <path d="M9 8.5l2 6M15 8.5l-2 6M9 7h6" />
+                    </svg></span><span class="browser-tab-text">Worlds</span>
+            </a>
+            <a href="#releaseCalendar" class="browser-tab" data-label="Calendar" aria-label="Release calendar">
+                <span class="browser-tab-icon" aria-hidden="true"><svg viewBox="0 0 24 24">
+                        <rect x="3.5" y="5.5" width="17" height="15" rx="2" />
+                        <path
+                            d="M7.5 3.5v4M16.5 3.5v4M4 9.5h16M8 13.5h.01M12 13.5h.01M16 13.5h.01M8 17h.01M12 17h.01M16 17h.01" />
+                    </svg></span><span class="browser-tab-text">Calendar</span>
+            </a>
+            <span class="dock-divider dock-divider-settings" aria-hidden="true"></span>
+            <button type="button" class="browser-tab browser-settings" onclick="openSettings()" aria-label="Settings"
+                data-label="Settings">
+                <span class="browser-tab-text">Settings</span>
+            </button>
+            <span class="dock-divider" aria-hidden="true"></span>
+        </div>
+    </nav>
+    <button id="scrollBtn" onclick="window.scrollTo({top:0,behavior:'smooth'})" aria-label="Scroll to top">↑</button>
+
+    <script src="novels-data.js"></script>
+    <script src="script.js"></script>
+    <script src="offline.js"></script>
+</body>
+
+</html>

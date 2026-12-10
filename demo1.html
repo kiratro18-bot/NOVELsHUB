@@ -1,0 +1,3318 @@
+<!doctype html>
++<html lang="en">
++
+<html lang="en">
+
+<head>
+    +
+    <meta charset="UTF-8" />
+    +
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    +
+    <meta + name="description" +
+        content="Aster helps ambitious teams turn scattered ideas into their clearest next move." + />
+    + <title>Aster — Make room for your best work</title>
+    + <style>
+        + :root {
+            +--ink: #1c2031;
+            +--muted: #6f748a;
+            +--paper: #f6f7fb;
+            +--card: rgba(255, 255, 255, 0.78);
+            +--line: rgba(28, 32, 49, 0.1);
+            +--violet: #7258ff;
+            +--violet-dark: #5940df;
+            +--mint: #a9f0dd;
+            +--coral: #ffbba7;
+            +--yellow: #ffe8a6;
+            +--shadow: 0 24px 80px rgba(34, 39, 72, 0.12);
+            +--radius-lg: 28px;
+            +--radius-md: 18px;
+            +
+        }
+
+        <meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="description" content="Aster helps ambitious teams turn scattered ideas into their clearest next move." /><title>Aster — Make room for your best work</title><style> :root {
+            --ink: #1c2031;
+            --muted: #6f748a;
+            --paper: #f6f7fb;
+            --card: rgba(255, 255, 255, 0.78);
+            --line: rgba(28, 32, 49, 0.1);
+            --violet: #7258ff;
+            --violet-dark: #5940df;
+            --mint: #a9f0dd;
+            --coral: #ffbba7;
+            --yellow: #ffe8a6;
+            --shadow: 0 24px 80px rgba(34, 39, 72, 0.12);
+            --radius-lg: 28px;
+            --radius-md: 18px;
+        }
+
+        ++* {
+            +box-sizing: border-box;
+            +margin: 0;
+            +padding: 0;
+            +
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        ++html {
+            +scroll-behavior: smooth;
+            +
+        }
+
+        html {
+            scroll-behavior: smooth;
+            overflow-x: clip;
+        }
+
+        ++body {
+            +color: var(--ink);
+            +background:
+                + radial-gradient(circle at 12% 10%, rgba(169, 240, 221, 0.42), transparent 26rem),
+                + radial-gradient(circle at 88% 8%, rgba(255, 187, 167, 0.3), transparent 24rem),
+                + var(--paper);
+            +font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+            +line-height: 1.5;
+            +min-width: 320px;
+            +
+        }
+
+        body {
+            color: var(--ink);
+            background:
+                radial-gradient(circle at 12% 10%, rgba(169, 240, 221, 0.42), transparent 26rem),
+                radial-gradient(circle at 88% 8%, rgba(255, 187, 167, 0.3), transparent 24rem),
+                var(--paper);
+            font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+            line-height: 1.5;
+            min-width: 320px;
+            overflow-x: clip;
+        }
+
+        ++a {
+            +color: inherit;
+            +text-decoration: none;
+            +
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        ++button,
+        +input {
+            +font: inherit;
+            +
+        }
+
+        button,
+        input {
+            font: inherit;
+        }
+
+        ++.container {
+            +margin: 0 auto;
+            +max-width: 1180px;
+            +padding: 0 28px;
+            +
+        }
+
+        .container {
+            margin: 0 auto;
+            max-width: 1180px;
+            padding: 0 28px;
+        }
+
+        ++.eyebrow {
+            +align-items: center;
+            +color: var(--violet-dark);
+            +display: inline-flex;
+            +font-size: 0.74rem;
+            +font-weight: 800;
+            +gap: 8px;
+            +letter-spacing: 0.13em;
+            +text-transform: uppercase;
+            +
+        }
+
+        .eyebrow {
+            align-items: center;
+            color: var(--violet-dark);
+            display: inline-flex;
+            font-size: 0.74rem;
+            font-weight: 800;
+            gap: 8px;
+            letter-spacing: 0.13em;
+            text-transform: uppercase;
+        }
+
+        ++.eyebrow::before {
+            +background: currentColor;
+            +border-radius: 50%;
+            +content: "";
+            +height: 7px;
+            +width: 7px;
+            +
+        }
+
+        .eyebrow::before {
+            background: currentColor;
+            border-radius: 50%;
+            content: "";
+            height: 7px;
+            width: 7px;
+        }
+
+        ++.site-header {
+            +padding: 25px 0;
+            +position: relative;
+            +z-index: 10;
+            +
+        }
+
+        .site-header {
+            padding: 25px 0;
+            position: relative;
+            z-index: 10;
+        }
+
+        ++.nav {
+            +align-items: center;
+            +display: flex;
+            +justify-content: space-between;
+            +
+        }
+
+        .nav {
+            align-items: center;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        ++.brand {
+            +align-items: center;
+            +display: inline-flex;
+            +font-size: 1.12rem;
+            +font-weight: 850;
+            +gap: 10px;
+            +letter-spacing: -0.04em;
+            +
+        }
+
+        .brand {
+            align-items: center;
+            display: inline-flex;
+            font-size: 1.12rem;
+            font-weight: 850;
+            gap: 10px;
+            letter-spacing: -0.04em;
+        }
+
+        ++.brand-mark {
+            +align-items: center;
+            +background: var(--ink);
+            +border-radius: 12px;
+            +color: var(--mint);
+            +display: inline-flex;
+            +height: 36px;
+            +justify-content: center;
+            +transform: rotate(-7deg);
+            +width: 36px;
+            +
+        }
+
+        .brand-mark {
+            align-items: center;
+            background: var(--ink);
+            border-radius: 12px;
+            color: var(--mint);
+            display: inline-flex;
+            height: 36px;
+            justify-content: center;
+            transform: rotate(-7deg);
+            width: 36px;
+        }
+
+        ++.brand-mark svg {
+            +transform: rotate(7deg);
+            +
+        }
+
+        .brand-mark svg {
+            transform: rotate(7deg);
+        }
+
+        ++.nav-links {
+            +align-items: center;
+            +display: flex;
+            +gap: 31px;
+            +
+        }
+
+        .nav-links {
+            align-items: center;
+            display: flex;
+            gap: 31px;
+        }
+
+        ++.nav-links a {
+            +color: #5e6378;
+            +font-size: 0.9rem;
+            +font-weight: 650;
+            +transition: color 180ms ease;
+            +
+        }
+
+        .nav-links a {
+            color: #5e6378;
+            font-size: 0.9rem;
+            font-weight: 650;
+            transition: color 180ms ease;
+        }
+
+        ++.nav-links a:hover {
+            +color: var(--ink);
+            +
+        }
+
+        .nav-links a:hover {
+            color: var(--ink);
+        }
+
+        ++.nav-actions {
+            +align-items: center;
+            +display: flex;
+            +gap: 16px;
+            +
+        }
+
+        .nav-actions {
+            align-items: center;
+            display: flex;
+            gap: 16px;
+        }
+
+        ++.text-link {
+            +color: #5e6378;
+            +font-size: 0.9rem;
+            +font-weight: 700;
+            +
+        }
+
+        .text-link {
+            color: #5e6378;
+            font-size: 0.9rem;
+            font-weight: 700;
+        }
+
+        ++.button {
+            +align-items: center;
+            +border: 0;
+            +border-radius: 999px;
+            +cursor: pointer;
+            +display: inline-flex;
+            +font-size: 0.87rem;
+            +font-weight: 800;
+            +gap: 9px;
+            +justify-content: center;
+            +padding: 13px 19px;
+            +transition:
+                + background 180ms ease,
+                + box-shadow 180ms ease,
+                + transform 180ms ease;
+            +
+        }
+
+        .button {
+            align-items: center;
+            border: 0;
+            border-radius: 999px;
+            cursor: pointer;
+            display: inline-flex;
+            font-size: 0.87rem;
+            font-weight: 800;
+            gap: 9px;
+            justify-content: center;
+            padding: 13px 19px;
+            transition:
+                background 180ms ease,
+                box-shadow 180ms ease,
+                transform 180ms ease;
+        }
+
+        ++.button:hover {
+            +transform: translateY(-2px);
+            +
+        }
+
+        .button:hover {
+            transform: translateY(-2px);
+        }
+
+        ++.button-primary {
+            +background: var(--ink);
+            +box-shadow: 0 10px 22px rgba(28, 32, 49, 0.16);
+            +color: white;
+            +
+        }
+
+        .button-primary {
+            background: var(--ink);
+            box-shadow: 0 10px 22px rgba(28, 32, 49, 0.16);
+            color: white;
+        }
+
+        ++.button-primary:hover {
+            +background: #34394f;
+            +box-shadow: 0 14px 28px rgba(28, 32, 49, 0.2);
+            +
+        }
+
+        .button-primary:hover {
+            background: #34394f;
+            box-shadow: 0 14px 28px rgba(28, 32, 49, 0.2);
+        }
+
+        ++.button-violet {
+            +background: var(--violet);
+            +box-shadow: 0 14px 26px rgba(114, 88, 255, 0.25);
+            +color: white;
+            +
+        }
+
+        .button-violet {
+            background: var(--violet);
+            box-shadow: 0 14px 26px rgba(114, 88, 255, 0.25);
+            color: white;
+        }
+
+        ++.button-violet:hover {
+            +background: var(--violet-dark);
+            +box-shadow: 0 17px 32px rgba(114, 88, 255, 0.3);
+            +
+        }
+
+        .button-violet:hover {
+            background: var(--violet-dark);
+            box-shadow: 0 17px 32px rgba(114, 88, 255, 0.3);
+        }
+
+        ++.button-ghost {
+            +background: rgba(255, 255, 255, 0.65);
+            +border: 1px solid var(--line);
+            +color: var(--ink);
+            +
+        }
+
+        .button-ghost {
+            background: rgba(255, 255, 255, 0.65);
+            border: 1px solid var(--line);
+            color: var(--ink);
+        }
+
+        ++.button-ghost:hover {
+            +background: white;
+            +
+        }
+
+        .button-ghost:hover {
+            background: white;
+        }
+
+        ++.menu-button {
+            +background: transparent;
+            +border: 0;
+            +cursor: pointer;
+            +display: none;
+            +padding: 7px;
+            +
+        }
+
+        .menu-button {
+            background: transparent;
+            border: 0;
+            cursor: pointer;
+            display: none;
+            padding: 7px;
+        }
+
+        ++.menu-button span {
+            +background: var(--ink);
+            +display: block;
+            +height: 2px;
+            +margin: 5px 0;
+            +width: 23px;
+            +
+        }
+
+        .menu-button span {
+            background: var(--ink);
+            display: block;
+            height: 2px;
+            margin: 5px 0;
+            width: 23px;
+        }
+
+        ++.hero {
+            +padding: 80px 0 86px;
+            +
+        }
+
+        .hero {
+            padding: 80px 0 86px;
+        }
+
+        ++.hero-grid {
+            +align-items: center;
+            +display: grid;
+            +gap: 75px;
+            +grid-template-columns: minmax(0, 0.94fr) minmax(430px, 1.06fr);
+            +
+        }
+
+        .hero-grid {
+            align-items: center;
+            display: grid;
+            gap: 75px;
+            grid-template-columns: minmax(0, 0.94fr) minmax(430px, 1.06fr);
+        }
+
+        ++.hero-copy h1 {
+            +font-size: clamp(3.4rem, 6.7vw, 6.25rem);
+            +font-weight: 850;
+            +letter-spacing: -0.085em;
+            +line-height: 0.93;
+            +max-width: 680px;
+            +
+        }
+
+        .hero-copy h1 {
+            font-size: clamp(3.4rem, 6.7vw, 6.25rem);
+            font-weight: 850;
+            letter-spacing: -0.085em;
+            line-height: 0.93;
+            max-width: 680px;
+        }
+
+        ++.hero-copy h1 span {
+            +color: var(--violet);
+            +display: block;
+            +
+        }
+
+        .hero-copy h1 span {
+            color: var(--violet);
+            display: block;
+        }
+
+        ++.hero-copy>p {
+            +color: var(--muted);
+            +font-size: 1.08rem;
+            +margin: 29px 0 30px;
+            +max-width: 510px;
+            +
+        }
+
+        .hero-copy>p {
+            color: var(--muted);
+            font-size: 1.08rem;
+            margin: 29px 0 30px;
+            max-width: 510px;
+        }
+
+        ++.hero-buttons {
+            +align-items: center;
+            +display: flex;
+            +flex-wrap: wrap;
+            +gap: 13px;
+            +
+        }
+
+        .hero-buttons {
+            align-items: center;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 13px;
+        }
+
+        ++.trust-note {
+            +align-items: center;
+            +color: #7a7f91;
+            +display: flex;
+            +font-size: 0.78rem;
+            +gap: 10px;
+            +margin-top: 22px;
+            +
+        }
+
+        .trust-note {
+            align-items: center;
+            color: #7a7f91;
+            display: flex;
+            font-size: 0.78rem;
+            gap: 10px;
+            margin-top: 22px;
+        }
+
+        ++.avatar-stack {
+            +display: flex;
+            +
+        }
+
+        .avatar-stack {
+            display: flex;
+        }
+
+        ++.avatar {
+            +align-items: center;
+            +border: 2px solid var(--paper);
+            +border-radius: 50%;
+            +display: inline-flex;
+            +font-size: 0.6rem;
+            +font-weight: 900;
+            +height: 28px;
+            +justify-content: center;
+            +margin-left: -6px;
+            +width: 28px;
+            +
+        }
+
+        .avatar {
+            align-items: center;
+            border: 2px solid var(--paper);
+            border-radius: 50%;
+            display: inline-flex;
+            font-size: 0.6rem;
+            font-weight: 900;
+            height: 28px;
+            justify-content: center;
+            margin-left: -6px;
+            width: 28px;
+        }
+
+        ++.avatar:first-child {
+            +margin-left: 0;
+            +
+        }
+
+        .avatar:first-child {
+            margin-left: 0;
+        }
+
+        ++.avatar:nth-child(1) {
+            +background: #ffcfb9;
+            +color: #8c4f40;
+            +
+        }
+
+        .avatar:nth-child(1) {
+            background: #ffcfb9;
+            color: #8c4f40;
+        }
+
+        ++.avatar:nth-child(2) {
+            +background: #d8cfff;
+            +color: #5341bc;
+            +
+        }
+
+        .avatar:nth-child(2) {
+            background: #d8cfff;
+            color: #5341bc;
+        }
+
+        ++.avatar:nth-child(3) {
+            +background: #c6f4e7;
+            +color: #257b64;
+            +
+        }
+
+        .avatar:nth-child(3) {
+            background: #c6f4e7;
+            color: #257b64;
+        }
+
+        ++.avatar:nth-child(4) {
+            +background: #ffe5a9;
+            +color: #8b6b1d;
+            +
+        }
+
+        .avatar:nth-child(4) {
+            background: #ffe5a9;
+            color: #8b6b1d;
+        }
+
+        ++.visual-wrap {
+            +min-height: 530px;
+            +position: relative;
+            +
+        }
+
+        .visual-wrap {
+            min-height: 530px;
+            position: relative;
+        }
+
+        ++.visual-glow {
+            +background: var(--mint);
+            +border-radius: 48% 52% 60% 40%;
+            +filter: blur(4px);
+            +height: 430px;
+            +opacity: 0.72;
+            +position: absolute;
+            +right: 4%;
+            +top: 22px;
+            +transform: rotate(-9deg);
+            +width: 430px;
+            +
+        }
+
+        .visual-glow {
+            background: var(--mint);
+            border-radius: 48% 52% 60% 40%;
+            filter: blur(4px);
+            height: 430px;
+            opacity: 0.72;
+            position: absolute;
+            right: 4%;
+            top: 22px;
+            transform: rotate(-9deg);
+            width: min(100%, 430px);
+        }
+
+        ++.dashboard {
+            +background: rgba(255, 255, 255, 0.75);
+            +border: 1px solid rgba(255, 255, 255, 0.95);
+            +border-radius: 27px;
+            +box-shadow: var(--shadow);
+            +left: 3%;
+            +overflow: hidden;
+            +position: absolute;
+            +top: 55px;
+            +transform: rotate(4deg);
+            +width: min(100%, 540px);
+            +z-index: 2;
+            +
+        }
+
+        .dashboard {
+            background: rgba(255, 255, 255, 0.75);
+            border: 1px solid rgba(255, 255, 255, 0.95);
+            border-radius: 27px;
+            box-shadow: var(--shadow);
+            left: 3%;
+            overflow: hidden;
+            position: absolute;
+            top: 55px;
+            transform: rotate(4deg);
+            width: min(100%, 540px);
+            z-index: 2;
+        }
+
+        ++.dashboard-top {
+            +align-items: center;
+            +border-bottom: 1px solid var(--line);
+            +display: flex;
+            +justify-content: space-between;
+            +padding: 18px 21px;
+            +
+        }
+
+        .dashboard-top {
+            align-items: center;
+            border-bottom: 1px solid var(--line);
+            display: flex;
+            justify-content: space-between;
+            padding: 18px 21px;
+        }
+
+        ++.dashboard-title {
+            +align-items: center;
+            +display: flex;
+            +font-size: 0.74rem;
+            +font-weight: 800;
+            +gap: 9px;
+            +
+        }
+
+        .dashboard-title {
+            align-items: center;
+            display: flex;
+            font-size: 0.74rem;
+            font-weight: 800;
+            gap: 9px;
+        }
+
+        ++.dashboard-dot {
+            +background: var(--violet);
+            +border-radius: 8px;
+            +height: 23px;
+            +width: 23px;
+            +
+        }
+
+        .dashboard-dot {
+            background: var(--violet);
+            border-radius: 8px;
+            height: 23px;
+            width: 23px;
+        }
+
+        ++.dashboard-dots {
+            +display: flex;
+            +gap: 5px;
+            +
+        }
+
+        .dashboard-dots {
+            display: flex;
+            gap: 5px;
+        }
+
+        ++.dashboard-dots i {
+            +background: #d9dce6;
+            +border-radius: 50%;
+            +display: block;
+            +height: 5px;
+            +width: 5px;
+            +
+        }
+
+        .dashboard-dots i {
+            background: #d9dce6;
+            border-radius: 50%;
+            display: block;
+            height: 5px;
+            width: 5px;
+        }
+
+        ++.dashboard-body {
+            +display: grid;
+            +gap: 18px;
+            +grid-template-columns: 0.82fr 1.25fr;
+            +padding: 23px;
+            +
+        }
+
+        .dashboard-body {
+            display: grid;
+            gap: 18px;
+            grid-template-columns: 0.82fr 1.25fr;
+            padding: 23px;
+        }
+
+        ++.side-panel {
+            +border-right: 1px solid var(--line);
+            +padding-right: 16px;
+            +
+        }
+
+        .side-panel {
+            border-right: 1px solid var(--line);
+            padding-right: 16px;
+        }
+
+        ++.side-label {
+            +color: #8b90a0;
+            +font-size: 0.58rem;
+            +font-weight: 800;
+            +letter-spacing: 0.1em;
+            +margin-bottom: 12px;
+            +text-transform: uppercase;
+            +
+        }
+
+        .side-label {
+            color: #8b90a0;
+            font-size: 0.58rem;
+            font-weight: 800;
+            letter-spacing: 0.1em;
+            margin-bottom: 12px;
+            text-transform: uppercase;
+        }
+
+        ++.side-item {
+            +align-items: center;
+            +border-radius: 9px;
+            +color: #727789;
+            +display: flex;
+            +font-size: 0.66rem;
+            +gap: 8px;
+            +margin-bottom: 6px;
+            +padding: 9px;
+            +
+        }
+
+        .side-item {
+            align-items: center;
+            border-radius: 9px;
+            color: #727789;
+            display: flex;
+            font-size: 0.66rem;
+            gap: 8px;
+            margin-bottom: 6px;
+            padding: 9px;
+        }
+
+        ++.side-item.active {
+            +background: #efedff;
+            +color: var(--violet-dark);
+            +font-weight: 800;
+            +
+        }
+
+        .side-item.active {
+            background: #efedff;
+            color: var(--violet-dark);
+            font-weight: 800;
+        }
+
+        ++.side-icon {
+            +border: 1px solid currentColor;
+            +border-radius: 4px;
+            +height: 10px;
+            +opacity: 0.75;
+            +width: 10px;
+            +
+        }
+
+        .side-icon {
+            border: 1px solid currentColor;
+            border-radius: 4px;
+            height: 10px;
+            opacity: 0.75;
+            width: 10px;
+        }
+
+        ++.board-heading {
+            +align-items: flex-start;
+            +display: flex;
+            +justify-content: space-between;
+            +margin-bottom: 19px;
+            +
+        }
+
+        .board-heading {
+            align-items: flex-start;
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 19px;
+        }
+
+        ++.board-heading h3 {
+            +font-size: 1.15rem;
+            +letter-spacing: -0.05em;
+            +
+        }
+
+        .board-heading h3 {
+            font-size: 1.15rem;
+            letter-spacing: -0.05em;
+        }
+
+        ++.board-heading small {
+            +color: #858a9d;
+            +font-size: 0.6rem;
+            +
+        }
+
+        .board-heading small {
+            color: #858a9d;
+            font-size: 0.6rem;
+        }
+
+        ++.progress {
+            +background: #ececf2;
+            +border-radius: 999px;
+            +height: 6px;
+            +margin: 7px 0 18px;
+            +overflow: hidden;
+            +
+        }
+
+        .progress {
+            background: #ececf2;
+            border-radius: 999px;
+            height: 6px;
+            margin: 7px 0 18px;
+            overflow: hidden;
+        }
+
+        ++.progress span {
+            +background: var(--violet);
+            +border-radius: inherit;
+            +display: block;
+            +height: 100%;
+            +width: 73%;
+            +
+        }
+
+        .progress span {
+            background: var(--violet);
+            border-radius: inherit;
+            display: block;
+            height: 100%;
+            width: 73%;
+        }
+
+        ++.task {
+            +align-items: center;
+            +background: rgba(255, 255, 255, 0.8);
+            +border: 1px solid #ebeaf2;
+            +border-radius: 12px;
+            +display: flex;
+            +gap: 9px;
+            +margin-top: 8px;
+            +padding: 10px;
+            +
+        }
+
+        .task {
+            align-items: center;
+            background: rgba(255, 255, 255, 0.8);
+            border: 1px solid #ebeaf2;
+            border-radius: 12px;
+            display: flex;
+            gap: 9px;
+            margin-top: 8px;
+            padding: 10px;
+        }
+
+        ++.check {
+            +align-items: center;
+            +border: 1.5px solid #c7c9d5;
+            +border-radius: 50%;
+            +color: white;
+            +display: inline-flex;
+            +font-size: 0.52rem;
+            +height: 16px;
+            +justify-content: center;
+            +width: 16px;
+            +
+        }
+
+        .check {
+            align-items: center;
+            border: 1.5px solid #c7c9d5;
+            border-radius: 50%;
+            color: white;
+            display: inline-flex;
+            flex-shrink: 0;
+            font-size: 0.52rem;
+            height: 16px;
+            justify-content: center;
+            width: 16px;
+        }
+
+        ++.task.done .check {
+            +background: #75c9ad;
+            +border-color: #75c9ad;
+            +
+        }
+
+        .task.done .check {
+            background: #75c9ad;
+            border-color: #75c9ad;
+        }
+
+        ++.task.done .task-name {
+            +color: #a1a5b3;
+            +text-decoration: line-through;
+            +
+        }
+
+        .task.done .task-name {
+            color: #a1a5b3;
+            text-decoration: line-through;
+        }
+
+        ++.task-name {
+            +font-size: 0.67rem;
+            +font-weight: 700;
+            +
+        }
+
+        .task-name {
+            font-size: 0.67rem;
+            font-weight: 700;
+        }
+
+        ++.task-date {
+            +color: #969aaa;
+            +font-size: 0.55rem;
+            +margin-left: auto;
+            +
+        }
+
+        .task-date {
+            color: #969aaa;
+            font-size: 0.55rem;
+            margin-left: auto;
+        }
+
+        ++.floating-card {
+            +backdrop-filter: blur(12px);
+            +background: rgba(255, 255, 255, 0.8);
+            +border: 1px solid rgba(255, 255, 255, 0.95);
+            +border-radius: 17px;
+            +box-shadow: 0 18px 35px rgba(62, 70, 108, 0.13);
+            +padding: 14px;
+            +position: absolute;
+            +z-index: 3;
+            +
+        }
+
+        .floating-card {
+            backdrop-filter: blur(12px);
+            background: rgba(255, 255, 255, 0.8);
+            border: 1px solid rgba(255, 255, 255, 0.95);
+            border-radius: 17px;
+            box-shadow: 0 18px 35px rgba(62, 70, 108, 0.13);
+            padding: 14px;
+            position: absolute;
+            z-index: 3;
+        }
+
+        ++.floating-card p {
+            +color: #818698;
+            +font-size: 0.59rem;
+            +margin-bottom: 4px;
+            +
+        }
+
+        .floating-card p {
+            color: #818698;
+            font-size: 0.59rem;
+            margin-bottom: 4px;
+        }
+
+        ++.floating-card strong {
+            +font-size: 0.91rem;
+            +letter-spacing: -0.04em;
+            +
+        }
+
+        .floating-card strong {
+            font-size: 0.91rem;
+            letter-spacing: -0.04em;
+        }
+
+        ++.stats-card {
+            +right: -3%;
+            +top: 34px;
+            +transform: rotate(8deg);
+            +
+        }
+
+        .stats-card {
+            right: -3%;
+            top: 34px;
+            transform: rotate(8deg);
+        }
+
+        ++.sparkline {
+            +align-items: end;
+            +display: flex;
+            +gap: 4px;
+            +height: 29px;
+            +margin-top: 9px;
+            +
+        }
+
+        .sparkline {
+            align-items: end;
+            display: flex;
+            gap: 4px;
+            height: 29px;
+            margin-top: 9px;
+        }
+
+        ++.sparkline i {
+            +background: var(--coral);
+            +border-radius: 5px 5px 2px 2px;
+            +display: block;
+            +width: 7px;
+            +
+        }
+
+        .sparkline i {
+            background: var(--coral);
+            border-radius: 5px 5px 2px 2px;
+            display: block;
+            width: 7px;
+        }
+
+        ++.sparkline i:nth-child(1) {
+            height: 12px;
+        }
+
+        .sparkline i:nth-child(1) {
+            height: 12px;
+        }
+
+        +.sparkline i:nth-child(2) {
+            height: 17px;
+        }
+
+        .sparkline i:nth-child(2) {
+            height: 17px;
+        }
+
+        +.sparkline i:nth-child(3) {
+            height: 14px;
+        }
+
+        .sparkline i:nth-child(3) {
+            height: 14px;
+        }
+
+        +.sparkline i:nth-child(4) {
+            height: 22px;
+        }
+
+        .sparkline i:nth-child(4) {
+            height: 22px;
+        }
+
+        +.sparkline i:nth-child(5) {
+            height: 27px;
+            background: var(--violet);
+        }
+
+        .sparkline i:nth-child(5) {
+            height: 27px;
+            background: var(--violet);
+        }
+
+        ++.people-card {
+            +bottom: 13px;
+            +left: -4%;
+            +transform: rotate(-6deg);
+            +
+        }
+
+        .people-card {
+            bottom: 13px;
+            left: -4%;
+            transform: rotate(-6deg);
+        }
+
+        ++.people-card .avatar-stack {
+            +margin-top: 9px;
+            +
+        }
+
+        .people-card .avatar-stack {
+            margin-top: 9px;
+        }
+
+        ++.logos {
+            +border-bottom: 1px solid var(--line);
+            +border-top: 1px solid var(--line);
+            +padding: 26px 0;
+            +
+        }
+
+        .logos {
+            border-bottom: 1px solid var(--line);
+            border-top: 1px solid var(--line);
+            padding: 26px 0;
+        }
+
+        ++.logo-row {
+            +align-items: center;
+            +display: flex;
+            +gap: 30px;
+            +justify-content: space-between;
+            +
+        }
+
+        .logo-row {
+            align-items: center;
+            display: flex;
+            gap: 30px;
+            justify-content: space-between;
+        }
+
+        ++.logo-row>span {
+            +color: #a0a4b2;
+            +font-size: 0.67rem;
+            +font-weight: 800;
+            +letter-spacing: 0.1em;
+            +text-transform: uppercase;
+            +
+        }
+
+        .logo-row>span {
+            color: #a0a4b2;
+            font-size: 0.67rem;
+            font-weight: 800;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+        }
+
+        ++.logo-name {
+            +color: #969aaa;
+            +font-size: 1rem;
+            +font-weight: 850;
+            +letter-spacing: -0.06em;
+            +
+        }
+
+        .logo-name {
+            color: #969aaa;
+            font-size: 1rem;
+            font-weight: 850;
+            letter-spacing: -0.06em;
+        }
+
+        ++.logo-name:nth-child(3) {
+            +font-family: Georgia, serif;
+            +font-style: italic;
+            +
+        }
+
+        .logo-name:nth-child(3) {
+            font-family: Georgia, serif;
+            font-style: italic;
+        }
+
+        ++.section {
+            +padding: 120px 0;
+            +
+        }
+
+        .section {
+            padding: 120px 0;
+        }
+
+        ++.section-heading {
+            +align-items: end;
+            +display: flex;
+            +justify-content: space-between;
+            +margin-bottom: 42px;
+            +
+        }
+
+        .section-heading {
+            align-items: end;
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 42px;
+        }
+
+        ++.section-heading h2 {
+            +font-size: clamp(2.3rem, 4.5vw, 4.2rem);
+            +letter-spacing: -0.08em;
+            +line-height: 0.98;
+            +max-width: 650px;
+            +
+        }
+
+        .section-heading h2 {
+            font-size: clamp(2.3rem, 4.5vw, 4.2rem);
+            letter-spacing: -0.08em;
+            line-height: 0.98;
+            max-width: 650px;
+        }
+
+        ++.section-heading p {
+            +color: var(--muted);
+            +max-width: 300px;
+            +
+        }
+
+        .section-heading p {
+            color: var(--muted);
+            max-width: 300px;
+        }
+
+        ++.feature-grid {
+            +display: grid;
+            +gap: 15px;
+            +grid-template-columns: repeat(3, 1fr);
+            +
+        }
+
+        .feature-grid {
+            display: grid;
+            gap: 15px;
+            grid-template-columns: repeat(3, 1fr);
+        }
+
+        ++.feature-card {
+            +border: 1px solid var(--line);
+            +border-radius: var(--radius-lg);
+            +min-height: 310px;
+            +overflow: hidden;
+            +padding: 28px;
+            +position: relative;
+            +
+        }
+
+        .feature-card {
+            border: 1px solid var(--line);
+            border-radius: var(--radius-lg);
+            min-height: 310px;
+            overflow: hidden;
+            padding: 28px;
+            position: relative;
+        }
+
+        ++.feature-card:nth-child(1) {
+            +background: var(--yellow);
+            +
+        }
+
+        .feature-card:nth-child(1) {
+            background: var(--yellow);
+        }
+
+        ++.feature-card:nth-child(2) {
+            +background: var(--mint);
+            +
+        }
+
+        .feature-card:nth-child(2) {
+            background: var(--mint);
+        }
+
+        ++.feature-card:nth-child(3) {
+            +background: var(--coral);
+            +
+        }
+
+        .feature-card:nth-child(3) {
+            background: var(--coral);
+        }
+
+        ++.feature-number {
+            +color: rgba(28, 32, 49, 0.53);
+            +font-size: 0.72rem;
+            +font-weight: 850;
+            +
+        }
+
+        .feature-number {
+            color: rgba(28, 32, 49, 0.53);
+            font-size: 0.72rem;
+            font-weight: 850;
+        }
+
+        ++.feature-card h3 {
+            +font-size: 1.45rem;
+            +letter-spacing: -0.06em;
+            +margin: 48px 0 9px;
+            +
+        }
+
+        .feature-card h3 {
+            font-size: 1.45rem;
+            letter-spacing: -0.06em;
+            margin: 48px 0 9px;
+        }
+
+        ++.feature-card p {
+            +color: rgba(28, 32, 49, 0.7);
+            +font-size: 0.92rem;
+            +max-width: 245px;
+            +
+        }
+
+        .feature-card p {
+            color: rgba(28, 32, 49, 0.7);
+            font-size: 0.92rem;
+            max-width: 245px;
+        }
+
+        ++.feature-shape {
+            +bottom: -31px;
+            +position: absolute;
+            +right: -12px;
+            +
+        }
+
+        .feature-shape {
+            bottom: -31px;
+            position: absolute;
+            right: -12px;
+        }
+
+        ++.shape-layers {
+            +height: 145px;
+            +position: relative;
+            +transform: rotate(-15deg);
+            +width: 160px;
+            +
+        }
+
+        .shape-layers {
+            height: 145px;
+            position: relative;
+            transform: rotate(-15deg);
+            width: 160px;
+        }
+
+        ++.shape-layers span {
+            +border: 1.5px solid rgba(28, 32, 49, 0.63);
+            +border-radius: 15px;
+            +height: 78px;
+            +position: absolute;
+            +transform: skewY(-8deg);
+            +width: 106px;
+            +
+        }
+
+        .shape-layers span {
+            border: 1.5px solid rgba(28, 32, 49, 0.63);
+            border-radius: 15px;
+            height: 78px;
+            position: absolute;
+            transform: skewY(-8deg);
+            width: 106px;
+        }
+
+        ++.shape-layers span:nth-child(1) {
+            background: rgba(255, 255, 255, 0.2);
+            bottom: 4px;
+            left: 7px;
+        }
+
+        .shape-layers span:nth-child(1) {
+            background: rgba(255, 255, 255, 0.2);
+            bottom: 4px;
+            left: 7px;
+        }
+
+        +.shape-layers span:nth-child(2) {
+            background: rgba(255, 255, 255, 0.3);
+            bottom: 22px;
+            left: 28px;
+        }
+
+        .shape-layers span:nth-child(2) {
+            background: rgba(255, 255, 255, 0.3);
+            bottom: 22px;
+            left: 28px;
+        }
+
+        +.shape-layers span:nth-child(3) {
+            background: rgba(255, 255, 255, 0.45);
+            bottom: 40px;
+            left: 49px;
+        }
+
+        .shape-layers span:nth-child(3) {
+            background: rgba(255, 255, 255, 0.45);
+            bottom: 40px;
+            left: 49px;
+        }
+
+        ++.shape-orbit {
+            +border: 1.5px solid rgba(28, 32, 49, 0.64);
+            +border-radius: 50%;
+            +height: 115px;
+            +position: relative;
+            +transform: rotate(-19deg);
+            +width: 158px;
+            +
+        }
+
+        .shape-orbit {
+            border: 1.5px solid rgba(28, 32, 49, 0.64);
+            border-radius: 50%;
+            height: 115px;
+            position: relative;
+            transform: rotate(-19deg);
+            width: 158px;
+        }
+
+        ++.shape-orbit::before,
+        +.shape-orbit::after {
+            +border: 1.5px solid rgba(28, 32, 49, 0.55);
+            +border-radius: 50%;
+            +content: "";
+            +inset: 12px -14px;
+            +position: absolute;
+            +transform: rotate(64deg);
+            +
+        }
+
+        .shape-orbit::before,
+        .shape-orbit::after {
+            border: 1.5px solid rgba(28, 32, 49, 0.55);
+            border-radius: 50%;
+            content: "";
+            inset: 12px -14px;
+            position: absolute;
+            transform: rotate(64deg);
+        }
+
+        ++.shape-orbit::after {
+            +background: var(--ink);
+            +border: 0;
+            +height: 15px;
+            +inset: 45px auto auto 67px;
+            +width: 15px;
+            +
+        }
+
+        .shape-orbit::after {
+            background: var(--ink);
+            border: 0;
+            height: 15px;
+            inset: 45px auto auto 67px;
+            width: 15px;
+        }
+
+        ++.shape-sun {
+            +align-items: center;
+            +background: rgba(255, 255, 255, 0.33);
+            +border: 1.5px solid rgba(28, 32, 49, 0.63);
+            +border-radius: 50%;
+            +display: flex;
+            +height: 128px;
+            +justify-content: center;
+            +position: relative;
+            +transform: rotate(15deg);
+            +width: 128px;
+            +
+        }
+
+        .shape-sun {
+            align-items: center;
+            background: rgba(255, 255, 255, 0.33);
+            border: 1.5px solid rgba(28, 32, 49, 0.63);
+            border-radius: 50%;
+            display: flex;
+            height: 128px;
+            justify-content: center;
+            position: relative;
+            transform: rotate(15deg);
+            width: 128px;
+        }
+
+        ++.shape-sun::before,
+        +.shape-sun::after {
+            +border: 1.5px solid rgba(28, 32, 49, 0.58);
+            +border-radius: 50%;
+            +content: "";
+            +position: absolute;
+            +
+        }
+
+        .shape-sun::before,
+        .shape-sun::after {
+            border: 1.5px solid rgba(28, 32, 49, 0.58);
+            border-radius: 50%;
+            content: "";
+            position: absolute;
+        }
+
+        ++.shape-sun::before {
+            +height: 90px;
+            +width: 90px;
+            +
+        }
+
+        .shape-sun::before {
+            height: 90px;
+            width: 90px;
+        }
+
+        ++.shape-sun::after {
+            +background: var(--ink);
+            +border: 0;
+            +height: 17px;
+            +width: 17px;
+            +
+        }
+
+        .shape-sun::after {
+            background: var(--ink);
+            border: 0;
+            height: 17px;
+            width: 17px;
+        }
+
+        ++.split-section {
+            +align-items: center;
+            +display: grid;
+            +gap: 80px;
+            +grid-template-columns: minmax(0, 0.9fr) minmax(0, 1fr);
+            +
+        }
+
+        .split-section {
+            align-items: center;
+            display: grid;
+            gap: 80px;
+            grid-template-columns: minmax(0, 0.9fr) minmax(0, 1fr);
+        }
+
+        ++.split-copy h2 {
+            +font-size: clamp(2.5rem, 4.3vw, 4.15rem);
+            +letter-spacing: -0.085em;
+            +line-height: 0.97;
+            +margin: 18px 0 22px;
+            +
+        }
+
+        .split-copy h2 {
+            font-size: clamp(2.5rem, 4.3vw, 4.15rem);
+            letter-spacing: -0.085em;
+            line-height: 0.97;
+            margin: 18px 0 22px;
+        }
+
+        ++.split-copy>p {
+            +color: var(--muted);
+            +max-width: 450px;
+            +
+        }
+
+        .split-copy>p {
+            color: var(--muted);
+            max-width: 450px;
+        }
+
+        ++.check-list {
+            +display: grid;
+            +gap: 14px;
+            +list-style: none;
+            +margin-top: 28px;
+            +
+        }
+
+        .check-list {
+            display: grid;
+            gap: 14px;
+            list-style: none;
+            margin-top: 28px;
+        }
+
+        ++.check-list li {
+            +align-items: center;
+            +display: flex;
+            +font-size: 0.92rem;
+            +font-weight: 750;
+            +gap: 11px;
+            +
+        }
+
+        .check-list li {
+            align-items: center;
+            display: flex;
+            font-size: 0.92rem;
+            font-weight: 750;
+            gap: 11px;
+        }
+
+        ++.check-list li::before {
+            +align-items: center;
+            +background: var(--mint);
+            +border-radius: 50%;
+            +content: "✓";
+            +display: inline-flex;
+            +font-size: 0.74rem;
+            +font-weight: 900;
+            +height: 22px;
+            +justify-content: center;
+            +width: 22px;
+            +
+        }
+
+        .check-list li::before {
+            align-items: center;
+            background: var(--mint);
+            border-radius: 50%;
+            content: "✓";
+            display: inline-flex;
+            flex-shrink: 0;
+            font-size: 0.74rem;
+            font-weight: 900;
+            height: 22px;
+            justify-content: center;
+            width: 22px;
+        }
+
+        ++.workflow {
+            +background: #24283b;
+            +border-radius: 30px;
+            +box-shadow: var(--shadow);
+            +color: white;
+            +min-height: 400px;
+            +overflow: hidden;
+            +padding: 27px;
+            +position: relative;
+            +
+        }
+
+        .workflow {
+            background: #24283b;
+            border-radius: 30px;
+            box-shadow: var(--shadow);
+            color: white;
+            min-height: 400px;
+            overflow: hidden;
+            padding: 27px;
+            position: relative;
+        }
+
+        ++.workflow::before {
+            +background: var(--violet);
+            +border-radius: 50%;
+            +content: "";
+            +filter: blur(3px);
+            +height: 250px;
+            +position: absolute;
+            +right: -50px;
+            +top: -90px;
+            +width: 250px;
+            +
+        }
+
+        .workflow::before {
+            background: var(--violet);
+            border-radius: 50%;
+            content: "";
+            filter: blur(3px);
+            height: 250px;
+            position: absolute;
+            right: -50px;
+            top: -90px;
+            width: 250px;
+        }
+
+        ++.workflow-top {
+            +align-items: center;
+            +display: flex;
+            +justify-content: space-between;
+            +position: relative;
+            +z-index: 1;
+            +
+        }
+
+        .workflow-top {
+            align-items: center;
+            display: flex;
+            justify-content: space-between;
+            position: relative;
+            z-index: 1;
+        }
+
+        ++.workflow-top span {
+            +color: #9da2ba;
+            +font-size: 0.67rem;
+            +font-weight: 800;
+            +letter-spacing: 0.12em;
+            +text-transform: uppercase;
+            +
+        }
+
+        .workflow-top span {
+            color: #9da2ba;
+            font-size: 0.67rem;
+            font-weight: 800;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+        }
+
+        ++.workflow-top strong {
+            +color: var(--mint);
+            +font-size: 0.72rem;
+            +
+        }
+
+        .workflow-top strong {
+            color: var(--mint);
+            font-size: 0.72rem;
+        }
+
+        ++.workflow-flow {
+            +align-items: center;
+            +display: flex;
+            +gap: 12px;
+            +justify-content: center;
+            +margin-top: 73px;
+            +position: relative;
+            +z-index: 1;
+            +
+        }
+
+        .workflow-flow {
+            align-items: center;
+            display: flex;
+            gap: 12px;
+            justify-content: center;
+            margin-top: 73px;
+            position: relative;
+            z-index: 1;
+        }
+
+        ++.flow-line {
+            +background: #555a73;
+            +height: 1px;
+            +width: 32px;
+            +
+        }
+
+        .flow-line {
+            background: #555a73;
+            height: 1px;
+            width: 32px;
+        }
+
+        ++.flow-card {
+            +background: rgba(255, 255, 255, 0.09);
+            +border: 1px solid rgba(255, 255, 255, 0.12);
+            +border-radius: 16px;
+            +padding: 13px;
+            +width: 130px;
+            +
+        }
+
+        .flow-card {
+            background: rgba(255, 255, 255, 0.09);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            border-radius: 16px;
+            padding: 13px;
+            width: 130px;
+        }
+
+        ++.flow-icon {
+            +align-items: center;
+            +background: var(--mint);
+            +border-radius: 9px;
+            +color: var(--ink);
+            +display: flex;
+            +font-size: 0.73rem;
+            +font-weight: 900;
+            +height: 27px;
+            +justify-content: center;
+            +margin-bottom: 29px;
+            +width: 27px;
+            +
+        }
+
+        .flow-icon {
+            align-items: center;
+            background: var(--mint);
+            border-radius: 9px;
+            color: var(--ink);
+            display: flex;
+            font-size: 0.73rem;
+            font-weight: 900;
+            height: 27px;
+            justify-content: center;
+            margin-bottom: 29px;
+            width: 27px;
+        }
+
+        ++.flow-card:nth-child(3) .flow-icon {
+            +background: var(--yellow);
+            +
+        }
+
+        .flow-card:nth-child(3) .flow-icon {
+            background: var(--yellow);
+        }
+
+        ++.flow-card:nth-child(5) .flow-icon {
+            +background: var(--coral);
+            +
+        }
+
+        .flow-card:nth-child(5) .flow-icon {
+            background: var(--coral);
+        }
+
+        ++.flow-card strong {
+            +display: block;
+            +font-size: 0.75rem;
+            +
+        }
+
+        .flow-card strong {
+            display: block;
+            font-size: 0.75rem;
+        }
+
+        ++.flow-card small {
+            +color: #9da2ba;
+            +display: block;
+            +font-size: 0.58rem;
+            +margin-top: 3px;
+            +
+        }
+
+        .flow-card small {
+            color: #9da2ba;
+            display: block;
+            font-size: 0.58rem;
+            margin-top: 3px;
+        }
+
+        ++.workflow-caption {
+            +bottom: 25px;
+            +color: #9da2ba;
+            +font-size: 0.7rem;
+            +left: 27px;
+            +position: absolute;
+            +
+        }
+
+        .workflow-caption {
+            bottom: 25px;
+            color: #9da2ba;
+            font-size: 0.7rem;
+            left: 27px;
+            position: absolute;
+        }
+
+        ++.testimonial-section {
+            +background: #ebeaff;
+            +border-radius: 32px;
+            +overflow: hidden;
+            +padding: 77px 70px;
+            +position: relative;
+            +
+        }
+
+        .testimonial-section {
+            background: #ebeaff;
+            border-radius: 32px;
+            overflow: hidden;
+            padding: 77px 70px;
+            position: relative;
+        }
+
+        ++.testimonial-section::after {
+            +border: 1px solid rgba(114, 88, 255, 0.18);
+            +border-radius: 50%;
+            +content: "";
+            +height: 300px;
+            +position: absolute;
+            +right: -70px;
+            +top: -70px;
+            +width: 300px;
+            +
+        }
+
+        .testimonial-section::after {
+            border: 1px solid rgba(114, 88, 255, 0.18);
+            border-radius: 50%;
+            content: "";
+            height: 300px;
+            position: absolute;
+            right: -70px;
+            top: -70px;
+            width: 300px;
+        }
+
+        ++.quote-mark {
+            +color: var(--violet);
+            +font-size: 5.5rem;
+            +font-weight: 900;
+            +left: 67px;
+            +line-height: 0.6;
+            +position: absolute;
+            +top: 73px;
+            +
+        }
+
+        .quote-mark {
+            color: var(--violet);
+            font-size: 5.5rem;
+            font-weight: 900;
+            left: 67px;
+            line-height: 0.6;
+            position: absolute;
+            top: 73px;
+        }
+
+        ++blockquote {
+            +font-size: clamp(1.7rem, 3.2vw, 3rem);
+            +font-weight: 750;
+            +letter-spacing: -0.065em;
+            +line-height: 1.08;
+            +max-width: 835px;
+            +position: relative;
+            +z-index: 1;
+            +
+        }
+
+        blockquote {
+            font-size: clamp(1.7rem, 3.2vw, 3rem);
+            font-weight: 750;
+            letter-spacing: -0.065em;
+            line-height: 1.08;
+            max-width: 835px;
+            position: relative;
+            z-index: 1;
+        }
+
+        ++.quote-author {
+            +align-items: center;
+            +display: flex;
+            +gap: 12px;
+            +margin-top: 31px;
+            +
+        }
+
+        .quote-author {
+            align-items: center;
+            display: flex;
+            gap: 12px;
+            margin-top: 31px;
+        }
+
+        ++.author-avatar {
+            +align-items: center;
+            +background: var(--coral);
+            +border-radius: 50%;
+            +color: #784638;
+            +display: inline-flex;
+            +font-size: 0.68rem;
+            +font-weight: 900;
+            +height: 36px;
+            +justify-content: center;
+            +width: 36px;
+            +
+        }
+
+        .author-avatar {
+            align-items: center;
+            background: var(--coral);
+            border-radius: 50%;
+            color: #784638;
+            display: inline-flex;
+            font-size: 0.68rem;
+            font-weight: 900;
+            height: 36px;
+            justify-content: center;
+            width: 36px;
+        }
+
+        ++.quote-author strong {
+            +display: block;
+            +font-size: 0.79rem;
+            +
+        }
+
+        .quote-author strong {
+            display: block;
+            font-size: 0.79rem;
+        }
+
+        ++.quote-author span {
+            +color: #777b98;
+            +display: block;
+            +font-size: 0.7rem;
+            +
+        }
+
+        .quote-author span {
+            color: #777b98;
+            display: block;
+            font-size: 0.7rem;
+        }
+
+        ++.cta {
+            +padding: 110px 0 120px;
+            +text-align: center;
+            +
+        }
+
+        .cta {
+            padding: 110px 0 120px;
+            text-align: center;
+        }
+
+        ++.cta h2 {
+            +font-size: clamp(3rem, 7vw, 6.5rem);
+            +letter-spacing: -0.09em;
+            +line-height: 0.88;
+            +margin: 18px auto 27px;
+            +max-width: 830px;
+            +
+        }
+
+        .cta h2 {
+            font-size: clamp(3rem, 7vw, 6.5rem);
+            letter-spacing: -0.09em;
+            line-height: 0.88;
+            margin: 18px auto 27px;
+            max-width: 830px;
+        }
+
+        ++.cta h2 span {
+            +color: var(--violet);
+            +
+        }
+
+        .cta h2 span {
+            color: var(--violet);
+        }
+
+        ++.cta p {
+            +color: var(--muted);
+            +margin: 0 auto 27px;
+            +max-width: 410px;
+            +
+        }
+
+        .cta p {
+            color: var(--muted);
+            margin: 0 auto 27px;
+            max-width: 410px;
+        }
+
+        ++.site-footer {
+            +border-top: 1px solid var(--line);
+            +padding: 28px 0 35px;
+            +
+        }
+
+        .site-footer {
+            border-top: 1px solid var(--line);
+            padding: 28px 0 35px;
+        }
+
+        ++.footer-row {
+            +align-items: center;
+            +display: flex;
+            +justify-content: space-between;
+            +
+        }
+
+        .footer-row {
+            align-items: center;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        ++.footer-row p,
+        +.footer-links {
+            +color: #858a9c;
+            +font-size: 0.75rem;
+            +
+        }
+
+        .footer-row p,
+        .footer-links {
+            color: #858a9c;
+            font-size: 0.75rem;
+        }
+
+        ++.footer-links {
+            +display: flex;
+            +gap: 20px;
+            +
+        }
+
+        .footer-links {
+            display: flex;
+            gap: 20px;
+        }
+
+        ++.reveal {
+            +opacity: 0;
+            +transform: translateY(20px);
+            +transition: opacity 700ms ease, transform 700ms ease;
+            +
+        }
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 700ms ease, transform 700ms ease;
+        }
+
+        ++.reveal.visible {
+            +opacity: 1;
+            +transform: translateY(0);
+            +
+        }
+
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        ++@media (max-width: 900px) {
+            @media (prefers-reduced-motion: reduce) {
+                html {
+                    scroll-behavior: auto;
+                }
+
+                +.hero-grid,
+                +.split-section {
+                    +gap: 45px;
+                    +grid-template-columns: 1fr;
+                    +
+                }
+
+                .reveal {
+                    opacity: 1;
+                    transform: none;
+                    transition: none;
+                }
+            }
+
+            ++.hero {
+                +padding-top: 48px;
+                +
+            }
+
+            @media (max-width: 900px) {
+
+                .hero-grid,
+                .split-section {
+                    gap: 45px;
+                    grid-template-columns: 1fr;
+                }
+
+                ++.hero-copy {
+                    +max-width: 680px;
+                    +
+                }
+
+                .hero {
+                    padding-top: 48px;
+                }
+
+                ++.visual-wrap {
+                    +margin: 0 auto;
+                    +max-width: 570px;
+                    +width: 100%;
+                    +
+                }
+
+                .hero-copy {
+                    max-width: 680px;
+                }
+
+                ++.split-copy {
+                    +max-width: 650px;
+                    +
+                }
+
+                .visual-wrap {
+                    margin: 0 auto;
+                    max-width: 570px;
+                    width: 100%;
+                }
+
+                ++.testimonial-section {
+                    +padding: 65px 45px;
+                    +
+                }
+
+                .split-copy {
+                    max-width: 650px;
+                }
+
+                ++.quote-mark {
+                    +left: 42px;
+                    +top: 61px;
+                    +
+                }
+
+                .testimonial-section {
+                    padding: 65px 45px;
+                }
+
+                +
+            }
+
+            .quote-mark {
+                left: 42px;
+                top: 61px;
+            }
+        }
+
+        ++@media (max-width: 720px) {
+            +.container {
+                +padding: 0 19px;
+                +
+            }
+
+            @media (max-width: 720px) {
+                .container {
+                    padding: 0 19px;
+                }
+
+                ++.nav-links,
+                +.nav-actions {
+                    +display: none;
+                    +
+                }
+
+                .nav-links,
+                .nav-actions {
+                    display: none;
+                }
+
+                ++.menu-button {
+                    +display: block;
+                    +
+                }
+
+                .menu-button {
+                    display: block;
+                }
+
+                ++.nav.mobile-open {
+                    +align-items: flex-start;
+                    +
+                }
+
+                .nav.mobile-open .nav-links,
+                .nav.mobile-open .nav-actions {
+                    background: rgba(255, 255, 255, 0.96);
+                    backdrop-filter: blur(12px);
+                    border: 1px solid var(--line);
+                    border-radius: 18px;
+                    box-shadow: var(--shadow);
+                    display: flex;
+                    flex-direction: column;
+                    gap: 14px;
+                    left: 19px;
+                    padding: 18px;
+                    position: absolute;
+                    right: 19px;
+                    top: 70px;
+                }
+
+                ++.nav.mobile-open .nav-links,
+                +.nav.mobile-open .nav-actions {
+                    +background: rgba(255, 255, 255, 0.94);
+                    +border: 1px solid var(--line);
+                    +border-radius: 18px;
+                    +box-shadow: var(--shadow);
+                    +display: flex;
+                    +flex-direction: column;
+                    +gap: 14px;
+                    +left: 19px;
+                    +padding: 18px;
+                    +position: absolute;
+                    +right: 19px;
+                    +top: 70px;
+                    +
+                }
+
+                .nav.mobile-open .nav-actions {
+                    align-items: stretch;
+                    top: 227px;
+                }
+
+                ++.nav.mobile-open .nav-actions {
+                    +top: 227px;
+                    +
+                }
+
+                .nav.mobile-open .nav-links a,
+                .nav.mobile-open .nav-actions a {
+                    width: 100%;
+                }
+
+                ++.nav.mobile-open .nav-links a,
+                +.nav.mobile-open .nav-actions a {
+                    +width: 100%;
+                    +
+                }
+
+                .hero {
+                    padding: 52px 0 63px;
+                }
+
+                ++.nav.mobile-open .nav-actions {
+                    +align-items: stretch;
+                    +
+                }
+
+                .hero-copy h1 {
+                    font-size: clamp(3.25rem, 17vw, 5.2rem);
+                }
+
+                ++.hero {
+                    +padding: 52px 0 63px;
+                    +
+                }
+
+                .hero-copy>p {
+                    font-size: 0.98rem;
+                }
+
+                ++.hero-copy h1 {
+                    +font-size: clamp(3.25rem, 17vw, 5.2rem);
+                    +
+                }
+
+                .visual-wrap {
+                    min-height: 410px;
+                    transform: scale(0.92);
+                    transform-origin: top center;
+                    width: 100%;
+                }
+
+                ++.hero-copy>p {
+                    +font-size: 0.98rem;
+                    +
+                }
+
+                .dashboard {
+                    left: 0;
+                }
+
+                ++.visual-wrap {
+                    +min-height: 410px;
+                    +transform: scale(0.9);
+                    +transform-origin: top center;
+                    +width: 111%;
+                    +
+                }
+
+                .stats-card {
+                    right: -1%;
+                }
+
+                ++.dashboard {
+                    +left: 0;
+                    +
+                }
+
+                .people-card {
+                    left: -3%;
+                }
+
+                ++.stats-card {
+                    +right: -1%;
+                    +
+                }
+
+                .logo-row {
+                    flex-wrap: wrap;
+                    gap: 17px 25px;
+                }
+
+                ++.people-card {
+                    +left: -3%;
+                    +
+                }
+
+                .logo-row>span {
+                    flex-basis: 100%;
+                }
+
+                ++.logo-row {
+                    +flex-wrap: wrap;
+                    +gap: 17px 25px;
+                    +
+                }
+
+                .section {
+                    padding: 79px 0;
+                }
+
+                ++.logo-row>span {
+                    +flex-basis: 100%;
+                    +
+                }
+
+                .section-heading {
+                    align-items: flex-start;
+                    flex-direction: column;
+                    gap: 18px;
+                    margin-bottom: 29px;
+                }
+
+                ++.section {
+                    +padding: 79px 0;
+                    +
+                }
+
+                .feature-grid {
+                    grid-template-columns: 1fr;
+                }
+
+                ++.section-heading {
+                    +align-items: flex-start;
+                    +flex-direction: column;
+                    +gap: 18px;
+                    +margin-bottom: 29px;
+                    +
+                }
+
+                .feature-card {
+                    min-height: 280px;
+                }
+
+                ++.feature-grid {
+                    +grid-template-columns: 1fr;
+                    +
+                }
+
+                .workflow-flow {
+                    align-items: stretch;
+                    flex-direction: column;
+                    margin-top: 42px;
+                }
+
+                ++.feature-card {
+                    +min-height: 280px;
+                    +
+                }
+
+                .flow-line {
+                    height: 12px;
+                    margin: 0 auto;
+                    width: 1px;
+                }
+
+                ++.workflow-flow {
+                    +align-items: stretch;
+                    +flex-direction: column;
+                    +margin-top: 42px;
+                    +
+                }
+
+                .flow-card {
+                    width: 100%;
+                }
+
+                ++.flow-line {
+                    +height: 12px;
+                    +margin: 0 auto;
+                    +width: 1px;
+                    +
+                }
+
+                .flow-icon {
+                    margin-bottom: 8px;
+                }
+
+                ++.flow-card {
+                    +width: 100%;
+                    +
+                }
+
+                .workflow-caption {
+                    position: static;
+                    margin-top: 30px;
+                }
+
+                ++.flow-icon {
+                    +margin-bottom: 8px;
+                    +
+                }
+
+                .testimonial-section {
+                    border-radius: 23px;
+                    padding: 58px 26px 43px;
+                }
+
+                ++.workflow-caption {
+                    +position: static;
+                    +margin-top: 30px;
+                    +
+                }
+
+                .quote-mark {
+                    left: 24px;
+                    top: 51px;
+                }
+
+                ++.testimonial-section {
+                    +border-radius: 23px;
+                    +padding: 58px 26px 43px;
+                    +
+                }
+
+                blockquote {
+                    font-size: 1.8rem;
+                    padding-top: 18px;
+                }
+
+                ++.quote-mark {
+                    +left: 24px;
+                    +top: 51px;
+                    +
+                }
+
+                .cta {
+                    padding: 75px 0 82px;
+                }
+
+                ++blockquote {
+                    +font-size: 1.8rem;
+                    +padding-top: 18px;
+                    +
+                }
+
+                .cta h2 {
+                    font-size: clamp(3.4rem, 17vw, 5.4rem);
+                }
+
+                ++.cta {
+                    +padding: 75px 0 82px;
+                    +
+                }
+
+                .footer-row {
+                    align-items: flex-start;
+                    flex-direction: column;
+                    gap: 15px;
+                }
+            }
+    </style>
+</head>
+
+++.cta h2 {
++font-size: clamp(3.4rem, 17vw, 5.4rem);
++
+}
+
+<body>
+    <header class="site-header">
+        <div class="container">
+            <nav class="nav" id="nav">
+                <a class="brand" href="#top" aria-label="Aster home">
+                    <span class="brand-mark" aria-hidden="true">
+                        <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                            <path d="M10 2.2 12.1 7.9 17.8 10l-5.7 2.1L10 17.8l-2.1-5.7L2.2 10l5.7-2.1L10 2.2Z"
+                                fill="currentColor" />
+                        </svg>
+                    </span>
+                    aster
+                </a>
+
+                ++.footer-row {
+                +align-items: flex-start;
+                +flex-direction: column;
+                +gap: 15px;
+                +
+                }
+                <div class="nav-links">
+                    <a href="#features">Why Aster</a>
+                    <a href="#workflow">How it works</a>
+                    <a href="#stories">Stories</a>
+                </div>
+
+                +
+                }
+                <div class="nav-actions">
+                    <a class="text-link" href="#start">Sign in</a>
+                    <a class="button button-primary" href="#start">Try it free <span aria-hidden="true">↗</span></a>
+                </div>
+
+                +
+                </style>
+                +
+                </head>
+                +
+                <button class="menu-button" id="menuButton" type="button" aria-label="Open menu" aria-expanded="false">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <body>
+        + <header class="site-header">
+            + <div class="container">
+                + <nav class="nav" id="nav">
+                    + <a class="brand" href="#top" aria-label="Aster home">
+                        + <span class="brand-mark" aria-hidden="true">
+                            + <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                                +
+                                <path d="M10 2.2 12.1 7.9 17.8 10l-5.7 2.1L10 17.8l-2.1-5.7L2.2 10l5.7-2.1L10 2.2Z"
+                                    fill="currentColor" />
+                                +
+                            </svg>
+                            + </span>
+                        + aster
+                        + </a>
+                    +
+                    + <div class="nav-links">
+                        + <a href="#features">Why Aster</a>
+                        + <a href="#workflow">How it works</a>
+                        + <a href="#stories">Stories</a>
+                        + </div>
+                    +
+                    + <div class="nav-actions">
+                        + <a class="text-link" href="#signin">Sign in</a>
+                        + <a class="button button-primary" href="#start">Try it free <span
+                                aria-hidden="true">↗</span></a>
+                        + </div>
+                    +
+                    + <button class="menu-button" id="menuButton" aria-label="Open menu" aria-expanded="false">
+                        + <span></span>
+                        + <span></span>
+                        + <span></span>
+                        + </button>
+                    + </nav>
+                + </div>
+            + </header>
+        +
+        + <main id="top">
+            + <section class="hero">
+                + <div class="container hero-grid">
+                    + <div class="hero-copy reveal">
+                        + <span class="eyebrow">A clearer way to work</span>
+                        + <h1>Make room for your <span>best work.</span></h1>
+                        + <p>
+                            + Aster brings your plans, people, and progress into one calm place—so your team can spend
+                            less
+                            time
+                            + searching and more time moving forward.
+                            + </p>
+                        + <div class="hero-buttons">
+                            + <a class="button button-violet" href="#start">Start creating <span
+                                    aria-hidden="true">↗</span></a>
+                            + <a class="button button-ghost" href="#workflow">See how it works <span
+                                    aria-hidden="true">↓</span></a>
+                            + </div>
+                        + <div class="trust-note">
+                            + <div class="avatar-stack" aria-hidden="true">
+                                + <span class="avatar">AM</span>
+                                + <span class="avatar">JS</span>
+                                + <span class="avatar">RK</span>
+                                + <span class="avatar">+8k</span>
+                                + </div>
+                            + Loved by 8,000+ thoughtful teams
+                            + </div>
+                        + </div>
+                    +
+                    + <div class="visual-wrap reveal" aria-label="Aster workspace preview">
+                        + <div class="visual-glow"></div>
+                        + <div class="floating-card stats-card">
+                            + <p>Focus time this week</p>
+                            + <strong>+28%</strong>
+                            + <div class="sparkline" aria-hidden="true">
+                                + <i></i><i></i><i></i><i></i><i></i>
+                                + </div>
+                            + </div>
+                        +
+                        + <div class="dashboard">
+                            + <div class="dashboard-top">
+                                + <div class="dashboard-title">
+                                    + <span class="dashboard-dot"></span>
+                                    + Monday / Team space
+                                    + </div>
+                                + <div class="dashboard-dots" aria-hidden="true"><i></i><i></i><i></i></div>
+                                + </div>
+                            + <div class="dashboard-body">
+                                + <aside class="side-panel">
+                                    + <div class="side-label">Workspace</div>
+                                    + <div class="side-item active"><span class="side-icon"></span>Overview</div>
+                                    + <div class="side-item"><span class="side-icon"></span>Projects</div>
+                                    + <div class="side-item"><span class="side-icon"></span>Notes</div>
+                                    + <div class="side-item"><span class="side-icon"></span>Calendar</div>
+                                    + <div class="side-label" style="margin-top: 26px">Personal</div>
+                                    + <div class="side-item"><span class="side-icon"></span>My focus</div>
+                                    + </aside>
+                                + <div>
+                                    + <div class="board-heading">
+                                        + <div>
+                                            + <small>Today, April 24</small>
+                                            + <h3>Good morning, Maya</h3>
+                                            + </div>
+                                        + <small>•••</small>
+                                        + </div>
+                                    + <div class="side-label">Weekly intention</div>
+                                    + <div class="progress"><span></span></div>
+                                    + <div class="task done"><span class="check">✓</span><span class="task-name">Shape
+                                            the
+                                            launch story</span><span class="task-date">9:30</span></div>
+                                    + <div class="task"><span class="check"></span><span class="task-name">Review with
+                                            design</span><span class="task-date">11:00</span></div>
+                                    + <div class="task"><span class="check"></span><span class="task-name">Write the
+                                            next
+                                            brief</span><span class="task-date">2:00</span></div>
+                                    + </div>
+                                + </div>
+                            + </div>
+                        +
+                        + <div class="floating-card people-card">
+                            + <p>Your people are in sync</p>
+                            + <div class="avatar-stack" aria-hidden="true">
+                                + <span class="avatar">LN</span>
+                                + <span class="avatar">TY</span>
+                                + <span class="avatar">OH</span>
+                                + <span class="avatar">+4</span>
+                                + </div>
+                            + </div>
+                        + </div>
+                    + </div>
+                + </section>
+            +
+            + <section class="logos" aria-label="Aster customers">
+                + <div class="container logo-row">
+                    + <span>Built for teams at</span>
+                    + <strong class="logo-name">northstar</strong>
+                    + <strong class="logo-name">MOTION</strong>
+                    + <strong class="logo-name">luma</strong>
+                    + <strong class="logo-name">KIN</strong>
+                    + <strong class="logo-name">fieldnote</strong>
+                    + </div>
+                + </section>
+            +
+            + <section class="section" id="features">
+                + <div class="container">
+                    + <div class="section-heading reveal">
+                        + <div>
+                            + <span class="eyebrow">Less busywork, more momentum</span>
+                            + <h2>Everything your work needs. Nothing it doesn’t.</h2>
+                            + </div>
+                        + <p>Aster is intentionally simple, beautifully flexible, and built to help good ideas travel
+                            further.</p>
+                        + </div>
+                    +
+                    + <div class="feature-grid">
+                        + <article class="feature-card reveal">
+                            + <span class="feature-number">01 / Clarity</span>
+                            + <h3>See the big picture.</h3>
+                            + <p>Turn a dozen scattered updates into one shared, living view of what matters now.</p>
+                            + <div class="feature-shape shape-layers" aria-hidden="true">
+                                <span></span><span></span><span></span>
+                            </div>
+                            + </article>
+                        + <article class="feature-card reveal">
+                            + <span class="feature-number">02 / Flow</span>
+                            + <h3>Keep ideas moving.</h3>
+                            + <p>Capture the spark, shape the plan, and give every next step a natural place to land.
+                            </p>
+                            + <div class="feature-shape shape-orbit" aria-hidden="true"></div>
+                            + </article>
+                        + <article class="feature-card reveal">
+                            + <span class="feature-number">03 / Focus</span>
+                            + <h3>Make space to think.</h3>
+                            + <p>Protect deep work with gentle structure that keeps your team aligned, not interrupted.
+                            </p>
+                            + <div class="feature-shape shape-sun" aria-hidden="true"></div>
+                            + </article>
+                        + </div>
+                    + </div>
+                + </section>
+            +
+            + <section class="section" id="workflow">
+                + <div class="container split-section">
+                    + <div class="split-copy reveal">
+                        + <span class="eyebrow">One thoughtful workflow</span>
+                        + <h2>From “what if?” to “it’s ready.”</h2>
+                        + <p>
+                            + Aster gives every idea a clear path forward. Bring the right people in, keep context
+                            close,
+                            and make
+                            + progress visible without adding another meeting.
+                            + </p>
+                        + <ul class="check-list">
+                            + <li>One home for every project</li>
+                            + <li>Simple updates everyone can see</li>
+                            + <li>Built-in space for deep focus</li>
+                            + </ul>
+                        + </div>
+                    +
+                    + <div class="workflow reveal">
+                        + <div class="workflow-top">
+                            + <span>Your team's rhythm</span>
+                            + <strong>● Live</strong>
+                            + </div>
+                        + <div class="workflow-flow">
+                            + <div class="flow-card">
+                                + <div class="flow-icon">✦</div>
+                                + <strong>Capture</strong>
+                                + <small>Collect the spark</small>
+                                + </div>
+                            + <div class="flow-line"></div>
+                            + <div class="flow-card">
+                                + <div class="flow-icon">↗</div>
+                                + <strong>Shape</strong>
+                                + <small>Find the next step</small>
+                                + </div>
+                            + <div class="flow-line"></div>
+                            + <div class="flow-card">
+                                + <div class="flow-icon">✓</div>
+                                + <strong>Share</strong>
+                                + <small>Move together</small>
+                                + </div>
+                            + </div>
+                        + <div class="workflow-caption">A little structure creates a lot of momentum.</div>
+                        + </div>
+                    + </div>
+                + </section>
+            +
+            + <section class="section" id="stories">
+                + <div class="container">
+                    + <div class="testimonial-section reveal">
+                        + <span class="quote-mark" aria-hidden="true">“</span>
+                        + <blockquote>
+                            + Aster gave our team a shared language for the work. We’re making better decisions—and
+                            getting
+                            home
+                            + earlier.
+                            + </blockquote>
+                        + <div class="quote-author">
+                            + <span class="author-avatar">SC</span>
+                            + <div>
+                                + <strong>Samira Chen</strong>
+                                + <span>Head of Product, Northstar</span>
+                                + </div>
+                            + </div>
+                        + </div>
+                    + </div>
+                + </section>
+            +
+            + <section class="cta" id="start">
+                + <div class="container reveal">
+                    + <span class="eyebrow">Your clearest next move</span>
+                    + <h2>Make space for <span>what’s next.</span></h2>
+                    + <p>Start free, invite your team, and find a calmer way to make meaningful progress.</p>
+                    + <a class="button button-violet" href="mailto:hello@example.com">Try Aster free <span
+                            aria-hidden="true">↗</span></a>
+                    + </div>
+                + </section>
+            + </main>
+        +
+        + <footer class="site-footer">
+            + <div class="container footer-row">
+                + <p>© <span id="year"></span> Aster Studio. Made for meaningful work.</p>
+                + <div class="footer-links">
+                    + <a href="#privacy">Privacy</a>
+                    + <a href="#terms">Terms</a>
+                    + <a href="mailto:hello@example.com">Contact</a>
+                    + </div>
+                + </div>
+            + </footer>
+        +
+        +
+        <script>
+            +      const nav = document.querySelector("#nav");
+            +      const menuButton = document.querySelector("#menuButton");
+            +
+                +      menuButton.addEventListener("click", () => {
+                    +        const isOpen = nav.classList.toggle("mobile-open");
+                    +        menuButton.setAttribute("aria-expanded", String(isOpen));
+                    +        menuButton.setAttribute("aria-label", isOpen ? "Close menu" : "Open menu");
+                    +      });
+            +
+                +      document.querySelectorAll(".nav a").forEach((link) => {
+                    +        link.addEventListener("click", () => {
+                        +          nav.classList.remove("mobile-open");
+                        +          menuButton.setAttribute("aria-expanded", "false");
+                        +          menuButton.setAttribute("aria-label", "Open menu");
+                        +        });
+                    +      });
+            +
+                +      document.querySelector("#year").textContent = new Date().getFullYear();
+            +
+                +      const revealObserver = new IntersectionObserver(
+                    +        (entries) => {
+                +          entries.forEach((entry) => {
+                    +            if (entry.isIntersecting) {
+                        +              entry.target.classList.add("visible");
+                        +              revealObserver.unobserve(entry.target);
+                        +            }
+                });
+                +        },
+            +        { threshold: 0.12 }
+                +      );
+            +
+                document.querySelectorAll(".reveal").forEach((element) => revealObserver.observe(element));
+        </script>
+        <main id="top">
+            <section class="hero">
+                <div class="container hero-grid">
+                    <div class="hero-copy reveal">
+                        <span class="eyebrow">A clearer way to work</span>
+                        <h1>Make room for your <span>best work.</span></h1>
+                        <p>
+                            Aster brings your plans, people, and progress into one calm place—so your team can spend
+                            less time
+                            searching and more time moving forward.
+                        </p>
+                        <div class="hero-buttons">
+                            <a class="button button-violet" href="#start">Start creating <span
+                                    aria-hidden="true">↗</span></a>
+                            <a class="button button-ghost" href="#workflow">See how it works <span
+                                    aria-hidden="true">↓</span></a>
+                        </div>
+                        <div class="trust-note">
+                            <div class="avatar-stack" aria-hidden="true">
+                                <span class="avatar">AM</span>
+                                <span class="avatar">JS</span>
+                                <span class="avatar">RK</span>
+                                <span class="avatar">+8k</span>
+                            </div>
+                            Loved by 8,000+ thoughtful teams
+                        </div>
+                    </div>
+
+                    <div class="visual-wrap reveal" aria-label="Aster workspace preview">
+                        <div class="visual-glow"></div>
+                        <div class="floating-card stats-card">
+                            <p>Focus time this week</p>
+                            <strong>+28%</strong>
+                            <div class="sparkline" aria-hidden="true">
+                                <i></i><i></i><i></i><i></i><i></i>
+                            </div>
+                        </div>
+
+                        <div class="dashboard">
+                            <div class="dashboard-top">
+                                <div class="dashboard-title">
+                                    <span class="dashboard-dot"></span>
+                                    Monday / Team space
+                                </div>
+                                <div class="dashboard-dots" aria-hidden="true"><i></i><i></i><i></i></div>
+                            </div>
+                            <div class="dashboard-body">
+                                <aside class="side-panel">
+                                    <div class="side-label">Workspace</div>
+                                    <div class="side-item active"><span class="side-icon"></span>Overview</div>
+                                    <div class="side-item"><span class="side-icon"></span>Projects</div>
+                                    <div class="side-item"><span class="side-icon"></span>Notes</div>
+                                    <div class="side-item"><span class="side-icon"></span>Calendar</div>
+                                    <div class="side-label" style="margin-top: 26px">Personal</div>
+                                    <div class="side-item"><span class="side-icon"></span>My focus</div>
+                                </aside>
+                                <div>
+                                    <div class="board-heading">
+                                        <div>
+                                            <small>Today, April 24</small>
+                                            <h3>Good morning, Maya</h3>
+                                        </div>
+                                        <small>•••</small>
+                                    </div>
+                                    <div class="side-label">Weekly intention</div>
+                                    <div class="progress"><span></span></div>
+                                    <div class="task done"><span class="check">✓</span><span class="task-name">Shape the
+                                            launch story</span><span class="task-date">9:30</span></div>
+                                    <div class="task"><span class="check"></span><span class="task-name">Review with
+                                            design</span><span class="task-date">11:00</span></div>
+                                    <div class="task"><span class="check"></span><span class="task-name">Write the next
+                                            brief</span><span class="task-date">2:00</span></div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="floating-card people-card">
+                            <p>Your people are in sync</p>
+                            <div class="avatar-stack" aria-hidden="true">
+                                <span class="avatar">LN</span>
+                                <span class="avatar">TY</span>
+                                <span class="avatar">OH</span>
+                                <span class="avatar">+4</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="logos" aria-label="Aster customers">
+                <div class="container logo-row">
+                    <span>Built for teams at</span>
+                    <strong class="logo-name">northstar</strong>
+                    <strong class="logo-name">MOTION</strong>
+                    <strong class="logo-name">luma</strong>
+                    <strong class="logo-name">KIN</strong>
+                    <strong class="logo-name">fieldnote</strong>
+                </div>
+            </section>
+
+            <section class="section" id="features">
+                <div class="container">
+                    <div class="section-heading reveal">
+                        <div>
+                            <span class="eyebrow">Less busywork, more momentum</span>
+                            <h2>Everything your work needs. Nothing it doesn’t.</h2>
+                        </div>
+                        <p>Aster is intentionally simple, beautifully flexible, and built to help good ideas travel
+                            further.</p>
+                    </div>
+
+                    <div class="feature-grid">
+                        <article class="feature-card reveal">
+                            <span class="feature-number">01 / Clarity</span>
+                            <h3>See the big picture.</h3>
+                            <p>Turn a dozen scattered updates into one shared, living view of what matters now.</p>
+                            <div class="feature-shape shape-layers" aria-hidden="true">
+                                <span></span><span></span><span></span></div>
+                        </article>
+                        <article class="feature-card reveal">
+                            <span class="feature-number">02 / Flow</span>
+                            <h3>Keep ideas moving.</h3>
+                            <p>Capture the spark, shape the plan, and give every next step a natural place to land.</p>
+                            <div class="feature-shape shape-orbit" aria-hidden="true"></div>
+                        </article>
+                        <article class="feature-card reveal">
+                            <span class="feature-number">03 / Focus</span>
+                            <h3>Make space to think.</h3>
+                            <p>Protect deep work with gentle structure that keeps your team aligned, not interrupted.
+                            </p>
+                            <div class="feature-shape shape-sun" aria-hidden="true"></div>
+                        </article>
+                    </div>
+                </div>
+            </section>
+
+            <section class="section" id="workflow">
+                <div class="container split-section">
+                    <div class="split-copy reveal">
+                        <span class="eyebrow">One thoughtful workflow</span>
+                        <h2>From “what if?” to “it’s ready.”</h2>
+                        <p>
+                            Aster gives every idea a clear path forward. Bring the right people in, keep context close,
+                            and make
+                            progress visible without adding another meeting.
+                        </p>
+                        <ul class="check-list">
+                            <li>One home for every project</li>
+                            <li>Simple updates everyone can see</li>
+                            <li>Built-in space for deep focus</li>
+                        </ul>
+                    </div>
+
+                    <div class="workflow reveal">
+                        <div class="workflow-top">
+                            <span>Your team's rhythm</span>
+                            <strong>● Live</strong>
+                        </div>
+                        <div class="workflow-flow">
+                            <div class="flow-card">
+                                <div class="flow-icon">✦</div>
+                                <strong>Capture</strong>
+                                <small>Collect the spark</small>
+                            </div>
+                            <div class="flow-line"></div>
+                            <div class="flow-card">
+                                <div class="flow-icon">↗</div>
+                                <strong>Shape</strong>
+                                <small>Find the next step</small>
+                            </div>
+                            <div class="flow-line"></div>
+                            <div class="flow-card">
+                                <div class="flow-icon">✓</div>
+                                <strong>Share</strong>
+                                <small>Move together</small>
+                            </div>
+                        </div>
+                        <div class="workflow-caption">A little structure creates a lot of momentum.</div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="section" id="stories">
+                <div class="container">
+                    <div class="testimonial-section reveal">
+                        <span class="quote-mark" aria-hidden="true">“</span>
+                        <blockquote>
+                            Aster gave our team a shared language for the work. We’re making better decisions—and
+                            getting home earlier.
+                        </blockquote>
+                        <div class="quote-author">
+                            <span class="author-avatar">SC</span>
+                            <div>
+                                <strong>Samira Chen</strong>
+                                <span>Head of Product, Northstar</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="cta" id="start">
+                <div class="container reveal">
+                    <span class="eyebrow">Your clearest next move</span>
+                    <h2>Make space for <span>what’s next.</span></h2>
+                    <p>Start free, invite your team, and find a calmer way to make meaningful progress.</p>
+                    <a class="button button-violet" href="mailto:hello@example.com">Try Aster free <span
+                            aria-hidden="true">↗</span></a>
+                </div>
+            </section>
+        </main>
+
+        <footer class="site-footer">
+            <div class="container footer-row">
+                <p>© <span id="year"></span> Aster Studio. Made for meaningful work.</p>
+                <div class="footer-links">
+                    <a href="#top">Privacy</a>
+                    <a href="#top">Terms</a>
+                    <a href="mailto:hello@example.com">Contact</a>
+                </div>
+            </div>
+        </footer>
+
+        <script>
+            const nav = document.querySelector("#nav");
+            const menuButton = document.querySelector("#menuButton");
+
+            function closeMobileMenu() {
+                nav.classList.remove("mobile-open");
+                menuButton.setAttribute("aria-expanded", "false");
+                menuButton.setAttribute("aria-label", "Open menu");
+            }
+
+            menuButton.addEventListener("click", () => {
+                const isOpen = nav.classList.toggle("mobile-open");
+                menuButton.setAttribute("aria-expanded", String(isOpen));
+                menuButton.setAttribute("aria-label", isOpen ? "Close menu" : "Open menu");
+            });
+
+            document.querySelectorAll(".nav a").forEach((link) => {
+                link.addEventListener("click", closeMobileMenu);
+            });
+
+            document.addEventListener("click", (event) => {
+                if (nav.classList.contains("mobile-open") && !nav.contains(event.target)) {
+                    closeMobileMenu();
+                }
+            });
+
+            document.addEventListener("keydown", (event) => {
+                if (event.key === "Escape" && nav.classList.contains("mobile-open")) {
+                    closeMobileMenu();
+                    menuButton.focus();
+                }
+            });
+
+            window.addEventListener("resize", () => {
+                if (window.innerWidth > 720 && nav.classList.contains("mobile-open")) {
+                    closeMobileMenu();
+                }
+            });
+
+            document.querySelector("#year").textContent = new Date().getFullYear();
+
+            const revealElements = document.querySelectorAll(".reveal");
+            if (!("IntersectionObserver" in window) || window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+                revealElements.forEach((element) => element.classList.add("visible"));
+            } else {
+                const revealObserver = new IntersectionObserver(
+                    (entries) => {
+                        entries.forEach((entry) => {
+                            if (entry.isIntersecting) {
+                                entry.target.classList.add("visible");
+                                revealObserver.unobserve(entry.target);
+                            }
+                        });
+                    },
+                    { threshold: 0.12 }
+                );
+
+                revealElements.forEach((element) => revealObserver.observe(element));
+            }
+        </script>
+    </body>
+
+</html>

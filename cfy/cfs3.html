@@ -1,0 +1,573 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <title>Chapter 3 — Eleven Years Ago · The Silence Between Rings</title>
+    <style>
+        :root {
+            --paper: #d8ddd0;
+            --paper2: #cbd1c2;
+            --ink: #1d2b3a;
+            --soft: #4f6070;
+            --yellow: #e6c84c;
+            --blue: #2f5f8f;
+            --stamp: #b0443a;
+            --metal: #a9b2b8;
+            --serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+            --type: "American Typewriter", "Courier New", Courier, monospace;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0
+        }
+
+        html {
+            scroll-behavior: smooth
+        }
+
+        body {
+            background: var(--paper);
+            color: var(--ink);
+            font-family: var(--serif);
+            background-image: repeating-linear-gradient(0deg, transparent 0 31px, rgba(29, 43, 58, .05) 31px 32px),
+                repeating-linear-gradient(90deg, transparent 0 31px, rgba(29, 43, 58, .05) 31px 32px);
+            padding: env(safe-area-inset-top, 0) 0 env(safe-area-inset-bottom, 0)
+        }
+
+        #bar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 4px;
+            width: 0;
+            background: var(--blue);
+            z-index: 5
+        }
+
+        .top {
+            max-width: 40rem;
+            margin: 0 auto;
+            padding: 22px 22px 0;
+            display: flex;
+            justify-content: space-between;
+            gap: 12px;
+            font-family: var(--type);
+            font-size: .85rem
+        }
+
+        .top a {
+            color: var(--ink)
+        }
+
+        .top span {
+            color: var(--soft)
+        }
+
+        .wrap {
+            max-width: 40rem;
+            margin: 0 auto;
+            padding: 36px 22px 72px
+        }
+
+        .head {
+            padding-bottom: 30px;
+            margin-bottom: 34px;
+            border-bottom: 6px solid var(--ink)
+        }
+
+        .book {
+            font-style: italic;
+            color: var(--soft)
+        }
+
+        .head .ch {
+            font-family: var(--type);
+            font-size: .9rem;
+            color: var(--stamp);
+            margin-top: 26px
+        }
+
+        h1 {
+            font-size: clamp(2.5rem, 9vw, 4rem);
+            font-weight: 400;
+            line-height: 1.05;
+            margin-top: 6px
+        }
+
+        .kind {
+            margin-top: 14px;
+            color: var(--soft);
+            font-style: italic
+        }
+
+        article p {
+            font-size: 1.2rem;
+            line-height: 1.75;
+            margin-top: 1.05em
+        }
+
+        article p.lead {
+            margin-top: 0
+        }
+
+        .brk {
+            margin: 3em 0 1.2em;
+            height: 30px;
+            background: repeating-linear-gradient(180deg, transparent 0 6px, var(--ink) 6px 8px);
+            width: 56px
+        }
+
+        /* sign over the entrance */
+        .sign {
+            margin: 1.8em 0;
+            background: #e9e6cf;
+            border: 4px solid var(--ink);
+            padding: 18px 20px;
+            text-align: center;
+            font: 700 1.15rem/1.4 var(--serif);
+            letter-spacing: .04em;
+            opacity: .92;
+            position: relative
+        }
+
+        .sign s {
+            text-decoration: none;
+            position: relative;
+            display: inline-block
+        }
+
+        .sign s::after {
+            content: "";
+            position: absolute;
+            left: -6px;
+            right: -6px;
+            top: 15%;
+            bottom: 10%;
+            background: var(--ink);
+            transform: rotate(-1.5deg)
+        }
+
+        .sign s {
+            color: transparent
+        }
+
+        .sign span {
+            display: block;
+            margin-top: 4px
+        }
+
+        .sign s,
+        .sign span {
+            user-select: text
+        }
+
+        /* plate */
+        .plate {
+            margin: 1.6em 0;
+            width: 92px;
+            height: 46px;
+            border: 3px solid var(--ink);
+            background: var(--metal);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font: 600 1.6rem var(--type);
+            box-shadow: inset 0 0 0 4px var(--paper2)
+        }
+
+        /* chime */
+        .chime {
+            margin: 1.4em 0;
+            display: flex;
+            gap: 18px;
+            align-items: flex-start;
+            height: 92px;
+            padding-left: 6px;
+            border-top: 4px solid var(--ink);
+            width: 104px
+        }
+
+        .chime button {
+            border: 0;
+            background: none;
+            padding: 0;
+            cursor: pointer;
+            transform-origin: top center;
+            display: block
+        }
+
+        .chime button::before {
+            content: "";
+            display: block;
+            width: 2px;
+            height: 22px;
+            background: var(--ink);
+            margin: 0 auto
+        }
+
+        .chime button::after {
+            content: "";
+            display: block;
+            width: 14px;
+            height: 44px;
+            border: 3px solid var(--ink);
+            background: var(--yellow);
+            border-radius: 2px
+        }
+
+        .chime button:nth-child(2)::after {
+            height: 56px
+        }
+
+        .chime button:focus-visible {
+            outline: 3px solid var(--blue);
+            outline-offset: 4px
+        }
+
+        .chime.knock button {
+            animation: sway .9s ease-in-out
+        }
+
+        .chime.knock button:nth-child(2) {
+            animation-delay: .3s
+        }
+
+        .chime.knock button:nth-child(3) {
+            animation-delay: .6s
+        }
+
+        @keyframes sway {
+            20% {
+                transform: rotate(14deg)
+            }
+
+            45% {
+                transform: rotate(-10deg)
+            }
+
+            70% {
+                transform: rotate(5deg)
+            }
+
+            100% {
+                transform: rotate(0)
+            }
+        }
+
+        /* photo note */
+        .note {
+            margin: 1.8em 0;
+            background: #e9e6cf;
+            border: 3px solid var(--ink);
+            padding: 20px 22px;
+            transform: rotate(-.8deg);
+            font: italic 1.25rem/1.5 var(--serif);
+            box-shadow: 6px 6px 0 var(--ink)
+        }
+
+        nav.end {
+            margin-top: 64px;
+            border-top: 6px solid var(--ink);
+            padding-top: 26px;
+            display: flex;
+            justify-content: space-between;
+            gap: 16px;
+            flex-wrap: wrap
+        }
+
+        nav.end a {
+            color: var(--ink);
+            text-decoration: none;
+            font-size: 1.05rem;
+            border: 3px solid var(--ink);
+            padding: 12px 20px;
+            transition: background .2s
+        }
+
+        nav.end a:hover,
+        nav.end a:focus-visible {
+            background: var(--yellow);
+            outline: none
+        }
+
+        nav.end small {
+            display: block;
+            font: .8rem var(--type);
+            color: var(--soft)
+        }
+
+        nav.end .mid {
+            align-self: center;
+            border: 0;
+            padding: 0;
+            font: .9rem var(--type);
+            text-decoration: underline
+        }
+
+        @media (prefers-reduced-motion:reduce) {
+            * {
+                animation: none !important;
+                transition: none !important
+            }
+
+            html {
+                scroll-behavior: auto
+            }
+        }
+
+        @media (max-width:520px) {
+            article p {
+                font-size: 1.12rem
+            }
+
+            .note {
+                font-size: 1.1rem
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div id="bar"></div>
+    <div class="top"><a href="cfs.html">&larr; Floor plan</a><span>Chapter 3 of 8</span></div>
+
+    <main class="wrap">
+        <header class="head">
+            <p class="book">The Silence Between Rings</p>
+            <p class="ch">Chapter 3</p>
+            <h1>Eleven Years Ago</h1>
+            <p class="kind">A psychological mystery / Crime thriller</p>
+        </header>
+
+        <article>
+            <p class="lead">Aoba House looked smaller than Ema remembered.</p>
+            <p>The building stood behind a rusted fence, surrounded by weeds.</p>
+            <p>Most of the windows were covered with wooden boards.</p>
+            <p>A faded sign hung above the entrance.</p>
+
+            <div class="sign"><s>AOBA HOUSE</s><span>— TEMPORARY RESIDENCE</span></div>
+
+            <p>Someone had crossed out the name with black paint.</p>
+            <p>Miyako stood outside the gate.</p>
+            <p>“I haven’t been here since the fire.”</p>
+            <p>Ema looked at her.</p>
+            <p>“You used to visit?”</p>
+            <p>“Sometimes. My sister hated working weekends, so I’d bring her food.”</p>
+            <p>She smiled briefly.</p>
+            <p>“She always said the residents ate better than she did.”</p>
+            <p>Jun opened the gate.</p>
+            <p>It creaked loudly.</p>
+            <p>“Stay close.”</p>
+            <p>They entered.</p>
+            <p>The smell of old wood and dust filled the hallway.</p>
+            <p>Ema stopped near the reception desk.</p>
+            <p>Something about the place felt familiar.</p>
+            <p>Not comforting.</p>
+            <p>Just familiar.</p>
+            <p>“Room seventeen was around here,” she said.</p>
+            <p>Jun checked the floor plan on his phone.</p>
+            <p>“According to the official map, there are only sixteen.”</p>
+            <p>“Then the official map is wrong.”</p>
+            <p>They moved toward the west corridor.</p>
+            <p>A metal cabinet stood beside the staircase.</p>
+            <p>Miyako ran her fingers across its surface.</p>
+            <p>“I remember this.”</p>
+            <p>Ema looked at her.</p>
+            <p>“You came here often?”</p>
+            <p>“Enough.”</p>
+            <p>She crouched.</p>
+            <p>“There’s something underneath.”</p>
+            <p>A small metal plate was attached near the bottom.</p>
+            <p>The numbers were almost unreadable.</p>
+
+            <div class="plate">17</div>
+
+            <p>Jun photographed it.</p>
+            <p>“Interesting.”</p>
+            <p>He checked the surrounding wall.</p>
+            <p>The paint was newer than the rest of the building.</p>
+            <p>“Someone renovated this section.”</p>
+            <p>“When?” Ema asked.</p>
+            <p>“Recently.”</p>
+            <p>He knocked on the wall.</p>
+            <p>Solid.</p>
+            <p>Then again.</p>
+            <p>A different sound came from a section near the cabinet.</p>
+            <p>Hollow.</p>
+            <p>Ema stepped closer.</p>
+            <p>“That’s it.”</p>
+            <p>Jun looked at her.</p>
+            <p>“You’re sure?”</p>
+            <p>She nodded.</p>
+            <p>“Rina used to sit here.”</p>
+            <p>Miyako examined the cabinet.</p>
+            <p>“There’s a lock.”</p>
+            <p>Jun took out a small light and inspected it.</p>
+            <p>“Old mechanism. But I don’t want to damage anything.”</p>
+            <p>He contacted the local property office.</p>
+            <p>While waiting, Ema wandered toward the old garden.</p>
+            <p>The grass had grown over the path.</p>
+            <p>Near the back wall, she found something.</p>
+            <p>A small wooden wind chime.</p>
+            <p>Its paint had almost completely disappeared.</p>
+            <p>She touched it.</p>
+            <p>It moved gently.</p>
+            <p>Three soft knocks.</p>
+
+            <div class="chime" id="chime"><button type="button" aria-label="Touch the wind chime"></button><button
+                    type="button" aria-label="Touch the wind chime"></button><button type="button"
+                    aria-label="Touch the wind chime"></button></div>
+
+            <p>Ema froze.</p>
+            <p>She remembered.</p>
+            <p>Rina used to hang a wind chime outside the small room where residents went when they couldn’t sleep.</p>
+            <p>Three knocks meant someone was there.</p>
+            <p>Not necessarily someone who needed help.</p>
+            <p>Sometimes it just meant someone didn’t want to be alone.</p>
+            <p>“Ema?”</p>
+            <p>Jun called from the corridor.</p>
+            <p>She turned.</p>
+            <p>“Coming.”</p>
+
+            <div class="brk" aria-hidden="true"></div>
+
+            <p class="lead">The property representative arrived twenty minutes later.</p>
+            <p>His name was Kanda.</p>
+            <p>He was in his fifties, dressed neatly, and carried himself like someone accustomed to being listened to.
+            </p>
+            <p>He introduced himself as the former administrative director of Aoba House.</p>
+            <p>“You’re investigating an eleven-year-old fire?” he asked.</p>
+            <p>Jun showed his identification.</p>
+            <p>“We’re examining a discrepancy in the building records.”</p>
+            <p>Kanda glanced at the others.</p>
+            <p>His eyes paused on Miyako.</p>
+            <p>“You’re Shiraishi’s sister.”</p>
+            <p>Miyako nodded.</p>
+            <p>“Yes.”</p>
+            <p>“I remember your sister.”</p>
+            <p>“Do you?”</p>
+            <p>“She was a good employee.”</p>
+            <p>Miyako stared at him.</p>
+            <p>“Then why did nobody find her?”</p>
+            <p>Kanda’s expression barely changed.</p>
+            <p>“The fire was chaotic. We did what we could.”</p>
+            <p>“Did you?”</p>
+            <p>Jun interrupted.</p>
+            <p>“We found evidence of an unlisted room.”</p>
+            <p>Kanda looked at the metal cabinet.</p>
+            <p>For a fraction of a second, his expression changed.</p>
+            <p>Then it was gone.</p>
+            <p>“That’s a maintenance compartment.”</p>
+            <p>“Then you won’t mind if we inspect it.”</p>
+            <p>“Of course I mind. The property is scheduled for demolition. You need proper authorization.”</p>
+            <p>“Demolition?”</p>
+            <p>“Next week.”</p>
+            <p>Ema turned.</p>
+            <p>“What?”</p>
+            <p>Kanda adjusted his jacket.</p>
+            <p>“The building has been purchased. It will be cleared.”</p>
+            <p>Miyako stepped forward.</p>
+            <p>“You can’t demolish it.”</p>
+            <p>“Miss Shiraishi, this building has been abandoned for years.”</p>
+            <p>“Not while my sister’s disappearance remains unanswered.”</p>
+            <p>Kanda sighed.</p>
+            <p>“Your sister’s case was investigated.”</p>
+            <p>“And you were satisfied with that investigation?”</p>
+            <p>He didn’t answer.</p>
+            <p>Jun stepped between them.</p>
+            <p>“We’ll obtain authorization.”</p>
+            <p>Kanda looked at the detective.</p>
+            <p>“Then do so quickly.”</p>
+            <p>He walked away.</p>
+            <p>Ema watched him leave.</p>
+            <p>“He knows.”</p>
+            <p>Jun looked at her.</p>
+            <p>“Knows what?”</p>
+            <p>“That room exists.”</p>
+            <p>Miyako nodded.</p>
+            <p>“He looked at the cabinet before he looked at us.”</p>
+            <p>Jun turned toward the wall.</p>
+            <p>“Then we’d better find out what’s behind it.”</p>
+
+            <div class="brk" aria-hidden="true"></div>
+
+            <p class="lead">That night, Ema couldn’t sleep.</p>
+            <p>She sat at her kitchen table with an old photograph.</p>
+            <p>Fourteen-year-old Ema stood beside Rina in the garden.</p>
+            <p>Rina had one hand on her shoulder.</p>
+            <p>The other held a telephone receiver.</p>
+            <p>On the back, a message had been written.</p>
+
+            <div class="note">For Ema. Don’t forget to come back for your book. — Rina</div>
+
+            <p>Ema stared at the handwriting.</p>
+            <p>She remembered the book.</p>
+            <p>A small blue notebook.</p>
+            <p>She had left it behind when she moved.</p>
+            <p>She had been too embarrassed to ask for it.</p>
+            <p>And Rina had promised to keep it safe.</p>
+            <p>Ema placed the photograph down.</p>
+            <p>Her phone rang.</p>
+            <p>Unknown number.</p>
+            <p>She answered.</p>
+            <p>“Hello?”</p>
+            <p>A woman’s voice.</p>
+            <p>“Did you find the cabinet?”</p>
+            <p>Ema stood.</p>
+            <p>“Rina?”</p>
+            <p>A quiet breath.</p>
+            <p>“Not yet.”</p>
+            <p>“Where are you?”</p>
+            <p>“Don’t ask that.”</p>
+            <p>“Why?”</p>
+            <p>“Because I’m not the only one listening.”</p>
+            <p>Ema lowered her voice.</p>
+            <p>“Are you in danger?”</p>
+            <p>A pause.</p>
+            <p>Then:</p>
+            <p>“Remember the book I kept for you?”</p>
+            <p>Ema’s eyes widened.</p>
+            <p>“Yes.”</p>
+            <p>“It’s still there.”</p>
+            <p>“Where?”</p>
+            <p>The woman whispered:</p>
+            <p>“Under the silence.”</p>
+            <p>The call ended.</p>
+            <p>Ema looked toward the dark window.</p>
+            <p>Across the street, a car sat with its headlights off.</p>
+            <p>She watched it.</p>
+            <p>A few seconds passed.</p>
+            <p>Then the engine started.</p>
+            <p>And the car disappeared into the night.</p>
+            <div id="end"></div>
+        </article>
+
+    </main>
+
+    <script>
+        const KEY = "silence-between-rings", N = 3;
+        const bar = document.getElementById("bar");
+        function prog() { const h = document.documentElement, m = h.scrollHeight - h.clientHeight; bar.style.width = (m > 0 ? Math.min(100, h.scrollTop / m * 100) : 0) + "%"; }
+        addEventListener("scroll", prog, { passive: true }); prog();
+
+        /* touch the chime: three soft knocks */
+        const chime = document.getElementById("chime");
+        chime.addEventListener("click", () => { chime.classList.remove("knock"); void chime.offsetWidth; chime.classList.add("knock"); });
+
+        /* mark this chapter read once the end is reached */
+        new IntersectionObserver((es, o) => {
+            es.forEach(e => {
+                if (e.isIntersecting) {
+                    try { const r = JSON.parse(localStorage.getItem(KEY) || "[]"); if (!r.includes(N)) { r.push(N); localStorage.setItem(KEY, JSON.stringify(r)); } } catch (x) { }
+                    o.disconnect();
+                }
+            })
+        }).observe(document.getElementById("end"));
+    </script>
+    <script src="../reader-progress.js"></script>
+</body>
+
+</html>
